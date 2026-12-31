@@ -51,3 +51,7 @@ jobs:
           name: playwright-report
           path: examples/fullstack-e2e-encrypted-locker-nextjs/playwright-report/
           retention-days: 30
+
+      - name: run fullstack-simple-nextjs tests
+        working-directory: examples/fullstack-simple-nextjs
+        run: npx playwright test

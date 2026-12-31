@@ -5,7 +5,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings 0 ."
+    "lint": "eslint --max-warnings 0 .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@serenity-kit/opaque": "workspace:*",
