@@ -1,2 +1,3 @@
-// @rollup/plugin-wasm supplies a loader for the inlined bytes.
-export default function load(): Promise<WebAssembly.Module>;
+// Rollup inlines a loader in browser/Node builds. Wrangler imports a compiled module.
+declare const wasm: WebAssembly.Module | (() => Promise<WebAssembly.Module>);
+export default wasm;

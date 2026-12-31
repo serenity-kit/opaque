@@ -4,6 +4,7 @@ import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const root = process.cwd();
 const cwd = mkdtempSync(join(tmpdir(), "opaque-pack-"));
 try {
   copyFileSync("tests/package.mjs", join(cwd, "package.mjs"));
@@ -57,6 +58,23 @@ try {
       stdio: "inherit",
     });
   }
+  const entry = join(cwd, "worker.mjs");
+  copyFileSync("bin/fixtures/worker.mjs", entry);
+  // Keep the repository .env and Wrangler state out of the smoke test.
+  process.chdir(cwd);
+  const { unstable_dev } = await import("wrangler");
+  const worker = await unstable_dev(entry, {
+    local: true,
+    compatibilityDate: "2026-01-01",
+    experimental: { disableExperimentalWarning: true },
+  });
+  try {
+    const response = await worker.fetch();
+    assert.equal(response.status, 200, await response.text());
+  } finally {
+    await worker.stop();
+  }
 } finally {
+  process.chdir(root);
   rmSync(cwd, { recursive: true, force: true });
 }

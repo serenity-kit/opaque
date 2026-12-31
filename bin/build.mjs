@@ -64,16 +64,24 @@ async function build(curve) {
 
   const dir = `${pkg}/esm`;
   rmSync(dir, { recursive: true, force: true });
-  const bundle = await rollup({
-    input: `${bindings}/index.js`,
-    plugins: [wasm({ maxFileSize: Infinity, targetEnv: "auto-inline" })],
-  });
-  try {
-    await bundle.write({ file: `${dir}/index.js`, format: "esm" });
-  } finally {
-    await bundle.close();
+  const input = `${bindings}/index.js`;
+  // Wrangler provides a compiled module. Leave its .wasm import external.
+  for (const [file, options] of [
+    [
+      "index.js",
+      { plugins: [wasm({ maxFileSize: Infinity, targetEnv: "auto-inline" })] },
+    ],
+    ["worker.js", { external: ["./opaque_bg.wasm"] }],
+  ]) {
+    const bundle = await rollup({ input, ...options });
+    try {
+      await bundle.write({ file: `${dir}/${file}`, format: "esm" });
+    } finally {
+      await bundle.close();
+    }
   }
 
+  copyFileSync(`${bindings}/opaque_bg.wasm`, `${dir}/opaque_bg.wasm`);
   copyFileSync(`${bindings}/bundler/opaque.d.ts`, `${dir}/opaque.d.ts`);
   for (const name of ["index", "client", "server"]) {
     copyFileSync(`${bindings}/${name}.d.ts`, `${dir}/${name}.d.ts`);
