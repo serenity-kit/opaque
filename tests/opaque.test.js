@@ -1216,7 +1216,7 @@ describe("invalid params", () => {
   });
 });
 
-describe("server.migrateSetupToV1", () => {
+describe("server.migratePreV1Setup", () => {
   const isP256 = process.env.OPAQUE_BUILD === "p256";
   const curve = isP256 ? "p256" : "ristretto";
   const fixture = v090Fixtures[curve];
@@ -1230,7 +1230,7 @@ describe("server.migrateSetupToV1", () => {
       registrationRecord,
       serverStaticPublicKey,
     } = fixture;
-    const serverSetup = opaque.server.migrateSetupToV1(fixture.serverSetup);
+    const serverSetup = opaque.server.migratePreV1Setup(fixture.serverSetup);
     expect(opaque.server.getPublicKey(serverSetup)).toBe(serverStaticPublicKey);
     const { clientLoginState, startLoginRequest } = opaque.client.startLogin({
       password,
@@ -1259,7 +1259,7 @@ describe("server.migrateSetupToV1", () => {
   test("only the dummy private key changes to its public key", () => {
     const original = Buffer.from(fixture.serverSetup, "base64url");
     const migrated = Buffer.from(
-      opaque.server.migrateSetupToV1(fixture.serverSetup),
+      opaque.server.migratePreV1Setup(fixture.serverSetup),
       "base64url",
     );
     const offset = hashLen + 32;
@@ -1273,7 +1273,7 @@ describe("server.migrateSetupToV1", () => {
   });
 
   test("rejects malformed, wrong-curve and recognizably migrated setups", () => {
-    const migrate = opaque.server.migrateSetupToV1;
+    const migrate = opaque.server.migratePreV1Setup;
     expect(() => migrate("!")).toThrow("base64 decoding failed");
     expect(() => migrate("")).toThrow("0.9.x");
     expect(() => migrate(other.serverSetup)).toThrow("same package and curve");
@@ -1284,11 +1284,11 @@ describe("server.migrateSetupToV1", () => {
   });
 
   test("CLI reads the setup from stdin or a positional argument", () => {
-    const expected = opaque.server.migrateSetupToV1(fixture.serverSetup);
+    const expected = opaque.server.migratePreV1Setup(fixture.serverSetup);
     for (const arg of ["-", fixture.serverSetup]) {
       const result = spawnSync(
         process.execPath,
-        [cli, "migrate-server-setup-to-v1", arg],
+        [cli, "migrate-pre-v1-server-setup", arg],
         {
           input: `  ${fixture.serverSetup}\n`,
           encoding: "utf8",
@@ -1302,7 +1302,7 @@ describe("server.migrateSetupToV1", () => {
   test("CLI fails without printing an invalid setup", () => {
     const result = spawnSync(
       process.execPath,
-      [cli, "migrate-server-setup-to-v1", "-"],
+      [cli, "migrate-pre-v1-server-setup", "-"],
       {
         input: other.serverSetup,
         encoding: "utf8",

@@ -75,14 +75,14 @@ Setups created with 1.x already work in 2.x.
 
 ```ts
 await opaque.ready;
-const serverSetup = opaque.server.migrateSetupToV1(oldServerSetup);
+const serverSetup = opaque.server.migratePreV1Setup(oldServerSetup);
 ```
 
 The CLI also accepts the old setup on standard input with `-`. Both the input
 and output are secrets.
 
 ```bash
-serverSetup=$(printf '%s' "$OPAQUE_SERVER_SETUP" | npx @serenity-kit/opaque migrate-server-setup-to-v1 -)
+serverSetup=$(printf '%s' "$OPAQUE_SERVER_SETUP" | npx @serenity-kit/opaque migrate-pre-v1-server-setup -)
 ```
 
 The migration preserves the OPRF seed and server private key. Keep your

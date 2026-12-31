@@ -203,8 +203,8 @@ pub fn get_server_public_key(data: String) -> Result<String, JsError> {
 /// Converts a 0.9.x server setup to the format introduced in 1.0.0.
 /// Run once using the same curve. Ristretto255 setups have no version tag
 /// and some values are valid in both formats.
-#[wasm_bindgen(js_name = migrateServerSetupToV1)]
-pub fn migrate_server_setup_to_v1(data: &str) -> Result<String, JsError> {
+#[wasm_bindgen(js_name = migratePreV1ServerSetup)]
+pub fn migrate_pre_v1_server_setup(data: &str) -> Result<String, JsError> {
     type Group = <<DefaultCipherSuite as CipherSuite>::KeyExchange as KeyExchange>::Group;
     // 0.9.x stored the OPRF seed, server private key and dummy private key.
     // Only the last field changed in 1.0.0, to the dummy public key.
