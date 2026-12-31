@@ -26,6 +26,7 @@
   "exports": {
     ".": {
       "types": "./esm/index.d.ts",
+      "workerd": "./esm/worker.js",
       "default": "./esm/index.js"
     },
     "./esm/index.js": "./esm/index.js",

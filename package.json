@@ -38,7 +38,8 @@
     "publint": "0.3.25",
     "rollup": "5.2.1",
     "typescript": "7.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": "^22.22.0 || ^24.0.0 || >=26.0.0"

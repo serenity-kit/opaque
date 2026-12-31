@@ -33,6 +33,14 @@ can still use `const opaque = require("@serenity-kit/opaque")`. With either
 loading style, await `opaque.ready` before using the API. The same applies
 to `@serenity-kit/opaque-p256`.
 
+### Cloudflare Workers
+
+Use the same package import with Wrangler, then `await opaque.ready` before
+calling the API. Wrangler selects the `workerd` export and bundles its
+`.wasm` import as a compiled module. This also works with
+`@serenity-kit/opaque-p256`. Keep the package import intact if you use a
+separate bundling step so Wrangler can select the Workers entry.
+
 ### Server Setup
 
 The server setup is a one-time operation. It is used to generate the server's long-term private key.

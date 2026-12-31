@@ -26,7 +26,8 @@ pnpm test
 ```
 
 After building, run `pnpm check:packages` to validate both tarballs with publint,
-Are the Types Wrong? in ESM-only mode, and native Node import, require and CLI smoke tests.
+Are the Types Wrong? in ESM-only mode, native Node import, require and CLI smoke
+tests, and a local Wrangler Worker that uses both packages.
 CI runs these tests on Node 22, 24 and 26. Keep top-level await out of the
 library entry point so CommonJS callers can load it with `require()`.
 

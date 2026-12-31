@@ -41,7 +41,7 @@ cargo install wasm-bindgen-cli --locked --version "${version#wasm-bindgen v}"
 ## Key Implementation Details
 
 - Two cipher suite variants: Ristretto255 (default) and P-256 (feature flag)
-- WASM is inlined into JS bundles (no separate .wasm files)
+- WASM is inlined for browsers and Node. Wrangler imports a separate .wasm module for Workers.
 - Must await `opaque.ready` before using any functions
 - All protocol messages are base64-encoded for transmission
 - Argon2id key stretching with configurable parameters
