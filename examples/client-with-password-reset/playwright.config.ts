@@ -31,12 +31,12 @@ export default defineConfig({
   /* Run your local dev server before starting the tests */
   webServer: [
     {
-      command:
-        "cd ../../examples/server-with-password-reset && pnpm dev --no-fs",
+      command: "cd ../../examples/server-with-password-reset && pnpm dev",
       url: "http://127.0.0.1:8089/private",
       // reuseExistingServer: !process.env.CI,
       reuseExistingServer: false,
       env: {
+        DISABLE_FS: "true",
         TEST_RESET_CODE: "1234567890",
       },
     },
