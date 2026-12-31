@@ -10,8 +10,9 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  // reporter: "html",
+  /* Reporter to use. See https://playwright.dev/docs/test-reporters
+   * The HTML report is only written on CI, where it's uploaded as an artifact. */
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
 
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
