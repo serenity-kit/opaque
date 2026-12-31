@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
       const rawValues = await request.json();
       const values = RecoveryRegisterStart.parse(rawValues);
       registrationRequest = values.registrationRequest;
-    } catch (err) {
+    } catch {
       return NextResponse.json(
         { error: "Invalid input values" },
         { status: 400 },

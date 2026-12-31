@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import database from "../db";
 
-export async function POST(request: NextRequest) {
+export async function POST() {
   const db = await database;
   const cookieStore = await cookies();
   const sessionCookie = cookieStore.get("session");

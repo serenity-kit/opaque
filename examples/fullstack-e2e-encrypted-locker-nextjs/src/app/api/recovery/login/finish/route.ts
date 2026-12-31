@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const values = LoginFinishParams.parse(rawValues);
     userIdentifier = values.userIdentifier;
     finishLoginRequest = values.finishLoginRequest;
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       { error: "Invalid input values" },
       { status: 400 },
@@ -34,7 +34,8 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
 
-  const { sessionKey } = opaque.server.finishLogin({
+  // throws if the login failed, the returned sessionKey isn't needed here
+  opaque.server.finishLogin({
     finishLoginRequest,
     serverLoginState,
   });

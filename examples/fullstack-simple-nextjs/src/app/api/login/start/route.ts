@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     const values = LoginStartParams.parse(rawValues);
     userIdentifier = values.userIdentifier;
     startLoginRequest = values.startLoginRequest;
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       { error: "Invalid input values" },
       { status: 400 },

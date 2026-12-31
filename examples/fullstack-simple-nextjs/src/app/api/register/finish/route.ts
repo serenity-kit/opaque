@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const values = RegisterFinishParams.parse(rawValues);
     userIdentifier = values.userIdentifier;
     registrationRecord = values.registrationRecord;
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       { error: "Invalid input values" },
       { status: 400 },

@@ -21,7 +21,7 @@ export default class FetchRequest<T> {
       });
   }
   private notify() {
-    for (let listener of this.listeners) {
+    for (const listener of this.listeners) {
       listener();
     }
   }

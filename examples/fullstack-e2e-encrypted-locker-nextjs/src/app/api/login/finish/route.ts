@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
     const values = LoginFinishParams.parse(rawValues);
     userIdentifier = values.userIdentifier;
     finishLoginRequest = values.finishLoginRequest;
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       { error: "Invalid input values" },
       { status: 400 },
