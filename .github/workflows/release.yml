@@ -14,8 +14,9 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v6
-      # @changesets/changelog-github is ESM only and needs a Node version that
-      # supports require(esm), so don't rely on the runner's default Node
+      # Changesets only supports Node ^22.11, ^24 and >=26, and npm trusted
+      # publishing needs npm 11.5.1 or newer, which comes with Node 24. So don't
+      # rely on the runner's default Node
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -28,13 +29,13 @@ jobs:
         run: pnpm install
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v1
-        with:
-          version: pnpm changeset-version
-          publish: pnpm changeset-publish
-        # no NPM_TOKEN on purpose: npm authenticates the publish with trusted
+        # uses the default `github-token` input and passes it to the scripts as
+        # GITHUB_TOKEN, which @changesets/changelog-github needs
+        #
+        # no npm token on purpose: npm authenticates the publish with trusted
         # publishing (OIDC via `id-token: write`), configured on npmjs.com for
-        # this workflow file. With an NPM_TOKEN set, changesets/action would
-        # write it to .npmrc instead.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # this workflow file
+        uses: changesets/action@v2
+        with:
+          version-script: pnpm changeset-version
+          publish-script: pnpm changeset-publish
