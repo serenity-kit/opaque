@@ -4,6 +4,9 @@ on: workflow_dispatch
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: read
+
 jobs:
   release:
     timeout-minutes: 15
@@ -13,20 +16,9 @@ jobs:
       id-token: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v6
-      # Changesets only supports Node ^22.11, ^24 and >=26, and npm trusted
-      # publishing needs npm 11.5.1 or newer, which comes with Node 24. So don't
-      # rely on the runner's default Node
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - name: install wasm-bindgen-cli
-        run: cargo install wasm-bindgen-cli
-      - name: install wasm-unknown-unknown target
-        run: rustup target add wasm32-unknown-unknown
-      - uses: pnpm/action-setup@v4
-      - name: install dependencies
-        run: pnpm install
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-wasm
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         # uses the default `github-token` input and passes it to the scripts as
@@ -35,7 +27,7 @@ jobs:
         # no npm token on purpose: npm authenticates the publish with trusted
         # publishing (OIDC via `id-token: write`), configured on npmjs.com for
         # this workflow file
-        uses: changesets/action@v2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           version-script: pnpm changeset-version
           publish-script: pnpm changeset-publish

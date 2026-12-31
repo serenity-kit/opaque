@@ -24,8 +24,8 @@ pnpm format                     # Fix prettier formatting issues
 ## Prerequisites
 
 ```bash
-rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli
+version=$(cargo tree --locked -p wasm-bindgen --depth 0 --prefix none)
+cargo install wasm-bindgen-cli --locked --version "${version#wasm-bindgen v}"
 ```
 
 ## Architecture

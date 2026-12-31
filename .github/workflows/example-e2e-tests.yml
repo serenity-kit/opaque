@@ -2,19 +2,19 @@ name: Example e2e tests
 
 on: [push]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - name: install wasm-bindgen-cli
-        run: cargo install wasm-bindgen-cli
-      - name: install wasm-unknown-unknown target
-        run: rustup target add wasm32-unknown-unknown
-      - uses: pnpm/action-setup@v4
-      - name: install dependencies
-        run: pnpm install
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - uses: ./.github/actions/setup-wasm
       - name: Build opaque
         run: pnpm build
       # the examples only test in chromium, so skip the other browsers and their
@@ -25,7 +25,7 @@ jobs:
       - name: run client-simple-vite tests
         working-directory: examples/client-simple-vite
         run: npx playwright test
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: playwright-report-client-simple-vite
@@ -35,7 +35,7 @@ jobs:
       - name: run client-with-password-reset tests
         working-directory: examples/client-with-password-reset
         run: npx playwright test
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: playwright-report-client-with-password-reset
@@ -45,7 +45,7 @@ jobs:
       - name: run fullstack-e2e-encrypted-locker-nextjs tests
         working-directory: examples/fullstack-e2e-encrypted-locker-nextjs
         run: npx playwright test
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: playwright-report-fullstack-e2e-encrypted-locker-nextjs
@@ -55,7 +55,7 @@ jobs:
       - name: run fullstack-simple-nextjs tests
         working-directory: examples/fullstack-simple-nextjs
         run: npx playwright test
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: playwright-report-fullstack-simple-nextjs
