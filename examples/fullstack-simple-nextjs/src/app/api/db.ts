@@ -1,11 +1,11 @@
 import * as opaque from "@serenity-kit/opaque";
 import { Datastore } from "./Datastore";
-import { ENABLE_REDIS, REDIS_URL } from "./env";
+import { DB_FILE, ENABLE_REDIS, REDIS_URL } from "./env";
 import FileStore from "./FileStore";
 import RedisStore from "./RedisStore";
 
 async function setupFileStore(): Promise<Datastore> {
-  const file = "data.json";
+  const file = DB_FILE;
   console.log(`initializing FileStore with file "${file}"`);
   const db = new FileStore(file);
   await db.initialize();
