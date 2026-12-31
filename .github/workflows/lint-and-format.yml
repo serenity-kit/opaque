@@ -12,6 +12,15 @@ jobs:
         run: pnpm install
       - name: prettier-check
         run: npx prettier --check .
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - name: Install dependencies
+        run: pnpm install
+      - name: Run eslint in the Next.js examples
+        run: pnpm lint
   typecheck:
     runs-on: ubuntu-latest
     steps:

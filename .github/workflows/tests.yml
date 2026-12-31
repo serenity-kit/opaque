@@ -19,3 +19,15 @@ jobs:
         run: pnpm build
       - name: tests
         run: pnpm test
+  # these tests don't import opaque, so there is no need to build it first
+  example-unit-tests:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - name: install dependencies
+        run: pnpm install
+      - name: run fullstack-e2e-encrypted-locker-nextjs unit tests
+        working-directory: examples/fullstack-e2e-encrypted-locker-nextjs
+        run: npx vitest run

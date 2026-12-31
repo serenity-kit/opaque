@@ -15,6 +15,7 @@ pnpm test                       # Run all tests (p256 + ristretto variants)
 pnpm test:ristretto             # Test default Ristretto255 variant only
 pnpm test:p256                  # Test P-256 variant only
 pnpm typecheck                  # Type check all TypeScript
+pnpm lint                       # Run ESLint in the Next.js examples
 pnpm format                     # Fix prettier formatting issues
 ```
 
