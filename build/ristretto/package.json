@@ -9,17 +9,52 @@
   "license": "MIT",
   "files": [
     "index.d.ts",
-    "esm/index.js",
-    "cjs/index.js",
+    "esm",
+    "cjs",
+    "bin/index.js",
     "CHANGELOG.md"
   ],
   "module": "esm/index.js",
   "types": "index.d.ts",
   "main": "cjs/index.js",
   "browser": "esm/index.js",
-  "bin": "./bin/index.js",
-  "repository": "github:serenity-kit/opaque",
+  "bin": "bin/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serenity-kit/opaque.git"
+  },
   "publishConfig": {
     "provenance": true
+  },
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./esm/index.d.ts",
+        "default": "./esm/index.js"
+      },
+      "require": {
+        "types": "./cjs/index.d.ts",
+        "default": "./cjs/index.js"
+      },
+      "default": "./esm/index.js"
+    },
+    "./package.json": "./package.json",
+    "./esm": {
+      "require": "./cjs/index.js",
+      "default": "./esm/index.js"
+    },
+    "./esm/index": {
+      "require": "./cjs/index.js",
+      "default": "./esm/index.js"
+    },
+    "./esm/index.js": {
+      "require": "./cjs/index.js",
+      "default": "./esm/index.js"
+    },
+    "./cjs": "./cjs/index.js",
+    "./cjs/index": "./cjs/index.js",
+    "./cjs/index.js": "./cjs/index.js",
+    "./*": "./*"
   }
 }

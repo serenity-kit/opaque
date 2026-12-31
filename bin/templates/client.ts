@@ -8,7 +8,7 @@ export {
   finishClientRegistration as finishRegistration,
   startClientLogin as startLogin,
   finishClientLogin as finishLogin,
-} from "./opaque";
+} from "./opaque.js";
 
 export type {
   StartClientRegistrationParams as StartRegistrationParams,
@@ -19,4 +19,4 @@ export type {
   StartClientLoginResult as StartLoginResult,
   FinishClientLoginResult as FinishLoginResult,
   FinishClientLoginParams as FinishLoginParams,
-} from "./opaque";
+} from "./opaque.js";

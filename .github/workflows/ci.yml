@@ -32,6 +32,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
       - run: pnpm typecheck
+      - run: pnpm check:packages
 
   test:
     needs: build

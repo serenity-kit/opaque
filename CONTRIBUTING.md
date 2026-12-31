@@ -25,6 +25,9 @@ To run the tests you can run
 pnpm test
 ```
 
+After building, run `pnpm check:packages` to validate both tarballs with publint,
+Are the Types Wrong?, and native Node import, require and CLI smoke tests.
+
 ## End-to-end tests
 
 To run the end-to-end tests you can run

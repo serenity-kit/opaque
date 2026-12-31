@@ -31,7 +31,7 @@ cargo install wasm-bindgen-cli --locked --version "${version#wasm-bindgen v}"
 ## Architecture
 
 - **src/lib.rs**: Core Rust implementation using opaque-ke crate, compiled to WASM
-- **bin/build.js**: Build orchestration (Rust → WASM → wasm-bindgen → Rollup bundle)
+- **bin/build.mjs**: Build orchestration (Rust → WASM → wasm-bindgen → Rollup bundle)
 - **bin/templates/**: TypeScript wrappers (index.ts, client.ts, server.ts) copied into builds
 - **build/ristretto/**: Default build output (Ristretto255 curve)
 - **build/p256/**: Alternative build output (P-256 curve, enabled via Cargo feature flag)
