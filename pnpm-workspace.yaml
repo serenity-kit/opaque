@@ -7,6 +7,6 @@ packages:
   - examples/fullstack-simple-nextjs
   - examples/server-simple
   - examples/server-with-password-reset
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
+allowBuilds:
+  esbuild: true
+  sharp: true

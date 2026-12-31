@@ -558,19 +558,18 @@ describe("client.finishRegistration", () => {
         },
       );
 
-      const { registrationRecord, exportKey, serverStaticPublicKey } =
-        opaque.client.finishRegistration({
-          password: "hunter2",
-          registrationResponse,
-          clientRegistrationState,
-          keyStretching: {
-            "argon2id-custom": {
-              memory: 1,
-              iterations: 1,
-              parallelism: 100,
-            },
+      opaque.client.finishRegistration({
+        password: "hunter2",
+        registrationResponse,
+        clientRegistrationState,
+        keyStretching: {
+          "argon2id-custom": {
+            memory: 1,
+            iterations: 1,
+            parallelism: 100,
           },
-        });
+        },
+      });
     }).toThrow(
       'Internal error at "Invalid keyStretching (argon2id) combination"; Computing the key stretching function failed',
     );
@@ -717,7 +716,7 @@ describe("client.finishLogin", () => {
         startLoginRequest,
         userIdentifier: username,
       });
-      const result = opaque.client.finishLogin({
+      opaque.client.finishLogin({
         clientLoginState,
         loginResponse,
         password,

@@ -97,7 +97,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-node
-      - run: pnpm exec prettier --check .
+      - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm exec vitest run
         working-directory: examples/fullstack-e2e-encrypted-locker-nextjs

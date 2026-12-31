@@ -1,0 +1,15 @@
+{
+  "plugins": ["typescript", "react", "nextjs", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    ".claude/**",
+    "build/**",
+    "target/**",
+    "**/.next/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/dist/**"
+  ]
+}

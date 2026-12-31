@@ -14,10 +14,7 @@ type Schema = {
 export default class FileStore implements Datastore {
   private filePath: string;
 
-  constructor(
-    filePath: string,
-    private listeners: (() => Promise<void>)[] = [],
-  ) {
+  constructor(filePath: string) {
     this.filePath = path.resolve(filePath);
   }
 

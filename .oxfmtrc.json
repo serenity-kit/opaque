@@ -1,0 +1,13 @@
+{
+  "printWidth": 80,
+  "ignorePatterns": [
+    ".claude/**",
+    "build/**",
+    "target/**",
+    "pnpm-lock.yaml",
+    "**/.next/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/dist/**"
+  ]
+}
