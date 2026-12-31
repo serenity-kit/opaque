@@ -55,3 +55,9 @@ jobs:
       - name: run fullstack-simple-nextjs tests
         working-directory: examples/fullstack-simple-nextjs
         run: npx playwright test
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: playwright-report-fullstack-simple-nextjs
+          path: examples/fullstack-simple-nextjs/playwright-report/
+          retention-days: 30
