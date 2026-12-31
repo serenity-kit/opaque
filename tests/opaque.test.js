@@ -1,6 +1,8 @@
+import { spawnSync } from "node:child_process";
 import * as opaqueP256 from "../build/p256/esm/index.js";
 import * as opaqueRistretto from "../build/ristretto/esm/index.js";
 import { beforeAll, describe, expect, test } from "vitest";
+import { v090Fixtures } from "./fixtures/v090.js";
 
 const opaque =
   process.env.OPAQUE_BUILD === "p256" ? opaqueP256 : opaqueRistretto;
@@ -1211,5 +1213,103 @@ describe("invalid params", () => {
       registrationRequest,
     });
     expect(typeof registrationResponse).toBe("string");
+  });
+});
+
+describe("server.migrateSetupToV1", () => {
+  const isP256 = process.env.OPAQUE_BUILD === "p256";
+  const curve = isP256 ? "p256" : "ristretto";
+  const fixture = v090Fixtures[curve];
+  const other = isP256 ? v090Fixtures.ristretto : v090Fixtures.p256;
+  const cli = `build/${curve}/bin/index.js`;
+
+  test("a 0.9.0 user can log in with the original record and keys", () => {
+    const {
+      userIdentifier,
+      password,
+      registrationRecord,
+      serverStaticPublicKey,
+    } = fixture;
+    const serverSetup = opaque.server.migrateSetupToV1(fixture.serverSetup);
+    expect(opaque.server.getPublicKey(serverSetup)).toBe(serverStaticPublicKey);
+    const { clientLoginState, startLoginRequest } = opaque.client.startLogin({
+      password,
+    });
+    const { serverLoginState, loginResponse } = opaque.server.startLogin({
+      serverSetup,
+      userIdentifier,
+      registrationRecord,
+      startLoginRequest,
+    });
+    const result = opaque.client.finishLogin({
+      clientLoginState,
+      loginResponse,
+      password,
+    });
+    if (!result) throw new Error("Login failed after migration");
+    expect(result.exportKey).toBe(fixture.exportKey);
+    expect(result.serverStaticPublicKey).toBe(serverStaticPublicKey);
+    const { sessionKey } = opaque.server.finishLogin({
+      serverLoginState,
+      finishLoginRequest: result.finishLoginRequest,
+    });
+    expect(sessionKey).toBe(result.sessionKey);
+  });
+
+  test("only the dummy private key changes to its public key", () => {
+    const original = Buffer.from(fixture.serverSetup, "base64url");
+    const migrated = Buffer.from(
+      opaque.server.migrateSetupToV1(fixture.serverSetup),
+      "base64url",
+    );
+    const offset = hashLen + 32;
+    expect(migrated.subarray(0, offset)).toEqual(original.subarray(0, offset));
+    // Derive the expected public key by placing the old dummy key in the server key slot.
+    const setup = Buffer.from(opaque.server.createSetup(), "base64url");
+    setup.set(original.subarray(offset), hashLen);
+    expect(migrated.subarray(offset).toString("base64url")).toBe(
+      opaque.server.getPublicKey(setup.toString("base64url")),
+    );
+  });
+
+  test("rejects malformed, wrong-curve and recognizably migrated setups", () => {
+    const migrate = opaque.server.migrateSetupToV1;
+    expect(() => migrate("!")).toThrow("base64 decoding failed");
+    expect(() => migrate("")).toThrow("0.9.x");
+    expect(() => migrate(other.serverSetup)).toThrow("same package and curve");
+    const malformed = Buffer.from(fixture.serverSetup, "base64url");
+    malformed.fill(0, hashLen, hashLen + 32);
+    expect(() => migrate(malformed.toString("base64url"))).toThrow();
+    expect(() => migrate(migrate(fixture.serverSetup))).toThrow("already uses");
+  });
+
+  test("CLI reads the setup from stdin or a positional argument", () => {
+    const expected = opaque.server.migrateSetupToV1(fixture.serverSetup);
+    for (const arg of ["-", fixture.serverSetup]) {
+      const result = spawnSync(
+        process.execPath,
+        [cli, "migrate-server-setup-to-v1", arg],
+        {
+          input: `  ${fixture.serverSetup}\n`,
+          encoding: "utf8",
+        },
+      );
+      expect(result.status).toBe(0);
+      expect(result.stdout.trim()).toBe(expected);
+    }
+  });
+
+  test("CLI fails without printing an invalid setup", () => {
+    const result = spawnSync(
+      process.execPath,
+      [cli, "migrate-server-setup-to-v1", "-"],
+      {
+        input: other.serverSetup,
+        encoding: "utf8",
+      },
+    );
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe("");
+    expect(result.stderr).not.toContain(other.serverSetup);
   });
 });

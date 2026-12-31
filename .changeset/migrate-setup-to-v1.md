@@ -1,0 +1,6 @@
+---
+"@serenity-kit/opaque": minor
+"@serenity-kit/opaque-p256": minor
+---
+
+Add `server.migrateSetupToV1` and the `migrate-server-setup-to-v1` CLI command to convert a 0.9.x server setup to the format introduced in 1.0.0. Run the conversion once with the same package that created the setup. Existing registration records and export keys stay valid. Setups created with 1.x need no conversion for 2.x.

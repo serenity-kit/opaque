@@ -63,7 +63,34 @@ For development purposes, you can also generate a server setup on the fly:
 const serverSetup = opaque.server.createSetup();
 ```
 
-Keep in mind that changing the serverSetup will invalidate all existing password files.
+Generating a new server setup invalidates all existing password files.
+
+#### Migrating a 0.9.x server setup to the 1.0.0 format
+
+Version **1.0.0** of both packages changed how the server setup stores the
+dummy key used for unknown users. If you created your setup with 0.9.x,
+convert it once and save the result in your secret store. Use the same
+package that created it (`@serenity-kit/opaque` or `@serenity-kit/opaque-p256`).
+Setups created with 1.x already work in 2.x.
+
+```ts
+await opaque.ready;
+const serverSetup = opaque.server.migrateSetupToV1(oldServerSetup);
+```
+
+The CLI also accepts the old setup on standard input with `-`. Both the input
+and output are secrets.
+
+```bash
+serverSetup=$(printf '%s' "$OPAQUE_SERVER_SETUP" | npx @serenity-kit/opaque migrate-server-setup-to-v1 -)
+```
+
+The migration preserves the OPRF seed and server private key. Keep your
+existing registration records, identifiers and key stretching settings.
+Users keep the same export keys and server public key.
+
+**Run this only on a known 0.9.x setup.** Some Ristretto255 setups are valid
+in both formats, so the helper cannot always detect a second conversion.
 
 ### Registration Flow
 
