@@ -30,9 +30,12 @@ pnpm test
 To run the end-to-end tests you can run
 
 ```sh
+pnpm exec playwright install
 cd examples/client-simple-vite
-pnpm test:e2e
+pnpm test:e2e --project=chromium
 ```
+
+Omit `--project` to run Chromium, Firefox and WebKit together.
 
 ## Versioning
 

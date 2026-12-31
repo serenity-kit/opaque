@@ -1,43 +1,27 @@
 import { expect, test } from "@playwright/test";
+import { randomUUID } from "node:crypto";
 
 test("full registration & login flow", async ({ page }) => {
+  const name = randomUUID();
   await page.goto("http://localhost:5173/");
-  await page.getByPlaceholder("Username").click();
-  await page.getByPlaceholder("Username").fill("jane_doe");
-  await page.getByPlaceholder("Username").press("Tab");
+  await page.getByPlaceholder("Username").fill(name);
   await page.getByPlaceholder("Password").fill("hunter42");
 
-  // registration
-  page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toBe('User "jane_doe" registered successfully');
-    await dialog.dismiss().catch(() => {
-      throw new Error("Dialog not dismissed");
-    });
-  });
-  await page.getByRole("button", { name: "Register" }).click();
-  await new Promise((r) => setTimeout(r, 2000));
+  async function submit(action: string) {
+    const pending = page.waitForEvent("dialog");
+    const click = page.getByRole("button", { name: action }).click();
+    const dialog = await pending;
+    await dialog.dismiss();
+    await click;
+    return dialog.message();
+  }
 
-  // first login attempt
-  page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toContain(
-      'User "jane_doe" logged in successfully',
+  expect(await submit("Register")).toBe(
+    `User "${name}" registered successfully`,
+  );
+  for (let i = 0; i < 2; i++) {
+    expect(await submit("Login")).toContain(
+      `User "${name}" logged in successfully`,
     );
-    await dialog.dismiss().catch(() => {
-      throw new Error("Dialog not dismissed");
-    });
-  });
-  await page.getByRole("button", { name: "Login" }).click();
-  await new Promise((r) => setTimeout(r, 2000));
-
-  // second login attempt
-  page.once("dialog", async (dialog) => {
-    expect(dialog.message()).toContain(
-      'User "jane_doe" logged in successfully',
-    );
-    await dialog.dismiss().catch(() => {
-      throw new Error("Dialog not dismissed");
-    });
-  });
-  await page.getByRole("button", { name: "Login" }).click();
-  await new Promise((r) => setTimeout(r, 2000));
+  }
 });

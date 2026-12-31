@@ -1,12 +1,13 @@
+import { randomUUID } from "node:crypto";
 import { Dialog, Page, expect, test } from "@playwright/test";
 
-function waitForDialog(page: Page, f: () => Promise<void>): Promise<Dialog> {
-  return new Promise(async (resolve) => {
-    page.once("dialog", async (dialog) => {
-      resolve(dialog);
-    });
-    await f();
-  });
+async function waitForDialog(
+  page: Page,
+  f: () => Promise<void>,
+): Promise<Dialog> {
+  const pending = page.waitForEvent("dialog");
+  await f();
+  return pending;
 }
 
 async function fillForm(page: Page, name: string, password: string) {
@@ -33,18 +34,19 @@ async function registerUser(page: Page, name: string, password: string) {
 test("full registration & login flow", async ({ page }) => {
   await page.goto("http://localhost:5173/");
 
-  await registerUser(page, "jane_doe", "hunter42");
+  const name = randomUUID();
+  await registerUser(page, name, "hunter42");
 
   let dialog = await waitForDialog(page, () =>
     page.getByRole("button", { name: "Login" }).click(),
   );
-  expect(dialog.message()).toContain('User "jane_doe" logged in successfully');
+  expect(dialog.message()).toContain(`User "${name}" logged in successfully`);
   await dialog.dismiss();
 
   dialog = await waitForDialog(page, () =>
     page.getByRole("button", { name: "Login" }).click(),
   );
-  expect(dialog.message()).toContain('User "jane_doe" logged in successfully');
+  expect(dialog.message()).toContain(`User "${name}" logged in successfully`);
   await dialog.dismiss();
 });
 
@@ -66,13 +68,14 @@ test("forgot password with unknown user", async ({ page }) => {
 test("forgot password with invalid reset code", async ({ page }) => {
   await page.goto("http://localhost:5173/");
 
-  await registerUser(page, "foo_bar", "hunter42");
+  const name = randomUUID();
+  await registerUser(page, name, "hunter42");
 
   await page.getByText("Forgot password?").click();
   const container = page.getByTestId("password_reset_request");
   await container.isVisible();
   const username = container.getByPlaceholder("Username");
-  await username.fill("foo_bar");
+  await username.fill(name);
   await container.getByText("Request Password Reset").click();
 
   await page.getByPlaceholder("Reset Code").fill("abc123");
@@ -88,13 +91,14 @@ test("forgot password with invalid reset code", async ({ page }) => {
 test("forgot password happy path", async ({ page }) => {
   await page.goto("http://localhost:5173/");
 
-  await registerUser(page, "john_doe", "hunter42");
+  const name = randomUUID();
+  await registerUser(page, name, "hunter42");
 
   await page.getByText("Forgot password?").click();
   const container = page.getByTestId("password_reset_request");
   await container.isVisible();
   const username = container.getByPlaceholder("Username");
-  await username.fill("john_doe");
+  await username.fill(name);
   await container.getByText("Request Password Reset").click();
 
   await page.getByPlaceholder("Reset Code").fill("1234567890");
@@ -103,16 +107,14 @@ test("forgot password happy path", async ({ page }) => {
   let dialog = await waitForDialog(page, () =>
     page.getByRole("button", { name: "Reset Password" }).click(),
   );
-  expect(dialog.message()).toContain(
-    `Password reset for "john_doe" successful`,
-  );
+  expect(dialog.message()).toContain(`Password reset for "${name}" successful`);
   await dialog.dismiss();
 
-  await fillForm(page, "john_doe", "foobar");
+  await fillForm(page, name, "foobar");
 
   dialog = await waitForDialog(page, () =>
     page.getByRole("button", { name: "Login" }).click(),
   );
-  expect(dialog.message()).toContain('User "john_doe" logged in successfully');
+  expect(dialog.message()).toContain(`User "${name}" logged in successfully`);
   await dialog.dismiss();
 });
