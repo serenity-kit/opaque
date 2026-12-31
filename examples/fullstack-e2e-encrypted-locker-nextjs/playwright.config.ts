@@ -16,8 +16,9 @@ export default defineConfig({
   // the file-backed InMemoryStore
   workers: 1,
 
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  // reporter: "html",
+  /* Reporter to use. See https://playwright.dev/docs/test-reporters
+   * The HTML report is only written on CI, where it's uploaded as an artifact. */
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
 
   expect: {
     timeout: 10000,

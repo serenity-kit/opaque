@@ -28,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-client-simple-webpack
           path: examples/client-simple-webpack/playwright-report/
           retention-days: 30
 
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-client-with-password-reset
           path: examples/client-with-password-reset/playwright-report/
           retention-days: 30
 
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-fullstack-e2e-encrypted-locker-nextjs
           path: examples/fullstack-e2e-encrypted-locker-nextjs/playwright-report/
           retention-days: 30
 
