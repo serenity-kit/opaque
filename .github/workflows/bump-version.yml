@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      # @changesets/changelog-github is ESM only and needs a Node version that
-      # supports require(esm), so don't rely on the runner's default Node
+      # Changesets only supports Node ^22.11, ^24 and >=26, so don't rely on the
+      # runner's default Node
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -24,8 +24,8 @@ jobs:
         run: pnpm install
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v1
+        # uses the default `github-token` input and passes it to the script as
+        # GITHUB_TOKEN, which @changesets/changelog-github needs
+        uses: changesets/action@v2
         with:
-          version: pnpm changeset-version
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm changeset-version
