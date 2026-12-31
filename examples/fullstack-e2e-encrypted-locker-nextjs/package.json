@@ -5,7 +5,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings 0 .",
+    "lint": "oxlint --deny-warnings .",
     "test": "vitest",
     "test:e2e": "playwright test"
   },
@@ -26,8 +26,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",

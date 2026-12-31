@@ -1,27 +1,7 @@
 {
   "name": "opaque-monorepo",
-  "license": "MIT",
   "private": true,
-  "engines": {
-    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
-  },
-  "devDependencies": {
-    "@babel/core": "^8.1.9",
-    "@babel/preset-env": "^8.1.5",
-    "@babel/preset-typescript": "^8.1.8",
-    "@changesets/changelog-github": "^2.0.1",
-    "@changesets/cli": "^3.2.0",
-    "@playwright/test": "^1.66.1",
-    "@rollup/plugin-wasm": "^6.3.0",
-    "@types/node": "26.6.12",
-    "cross-env": "^10.1.0",
-    "prettier": "^3.10.3",
-    "rollup": "^4.71.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "shelljs": "^0.10.0",
-    "typescript": "5.9.3",
-    "vitest": "^5.1.2"
-  },
+  "license": "MIT",
   "scripts": {
     "build": "node ./bin/build.js && pnpm gen:dotenv",
     "gen:dotenv": "node ./bin/generate-dotenv.js",
@@ -34,15 +14,32 @@
     "test:p256": "cross-env OPAQUE_BUILD=p256 vitest run",
     "test:ristretto": "vitest run",
     "test": "pnpm test:p256 && pnpm test:ristretto",
-    "changeset-version": "node ./bin/sync-fixed-changesets.js && pnpm changeset version && node ./bin/sync-changelog.js && pnpm prettier --write CHANGELOG.md",
+    "changeset-version": "node ./bin/sync-fixed-changesets.js && pnpm changeset version && node ./bin/sync-changelog.js && pnpm exec oxfmt --write CHANGELOG.md",
     "changeset-publish": "pnpm build && pnpm changeset publish",
     "typecheck": "tsc --noEmit && pnpm typecheck:fullstack-simple-nextjs && pnpm typecheck:fullstack-e2e-encrypted-locker-nextjs",
     "typecheck:fullstack-simple-nextjs": "cd examples/fullstack-simple-nextjs && tsc --noEmit",
     "typecheck:fullstack-e2e-encrypted-locker-nextjs": "cd examples/fullstack-e2e-encrypted-locker-nextjs && tsc --noEmit",
-    "lint": "pnpm lint:fullstack-simple-nextjs && pnpm lint:fullstack-e2e-encrypted-locker-nextjs",
-    "lint:fullstack-simple-nextjs": "cd examples/fullstack-simple-nextjs && pnpm lint",
-    "lint:fullstack-e2e-encrypted-locker-nextjs": "cd examples/fullstack-e2e-encrypted-locker-nextjs && pnpm lint",
-    "format": "prettier --write ."
+    "lint": "oxlint --deny-warnings bin tests examples/fullstack-* examples/client-*",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check ."
   },
-  "packageManager": "pnpm@10.28.2"
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@playwright/test": "^1.66.1",
+    "@rollup/plugin-wasm": "^6.3.0",
+    "@types/node": "26.6.12",
+    "cross-env": "^10.1.0",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "rollup": "^4.71.1",
+    "rollup-plugin-dts": "^6.5.1",
+    "shelljs": "^0.10.0",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.31.0"
 }
