@@ -22,14 +22,14 @@ jobs:
       - name: install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: run client-simple-webpack tests
-        working-directory: examples/client-simple-webpack
+      - name: run client-simple-vite tests
+        working-directory: examples/client-simple-vite
         run: npx playwright test
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: playwright-report-client-simple-webpack
-          path: examples/client-simple-webpack/playwright-report/
+          name: playwright-report-client-simple-vite
+          path: examples/client-simple-vite/playwright-report/
           retention-days: 30
 
       - name: run client-with-password-reset tests

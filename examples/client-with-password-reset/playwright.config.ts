@@ -43,7 +43,7 @@ export default defineConfig({
     },
     {
       command: "cd ../../examples/client-with-password-reset && pnpm dev",
-      url: "http://127.0.0.1:8080",
+      url: "http://localhost:5173",
       // reuseExistingServer: !process.env.CI,
       reuseExistingServer: false,
     },

@@ -36,7 +36,7 @@ cargo install wasm-bindgen-cli
 - **build/ristretto/**: Default build output (Ristretto255 curve)
 - **build/p256/**: Alternative build output (P-256 curve, enabled via Cargo feature flag)
 - **tests/**: Vitest tests run against both curve implementations
-- **examples/**: Integration examples (Express servers, Webpack/Vite clients, Next.js fullstack)
+- **examples/**: Integration examples (Express servers, Vite clients, Next.js fullstack)
 
 ## Key Implementation Details
 
@@ -51,7 +51,7 @@ cargo install wasm-bindgen-cli
 ```bash
 pnpm gen:dotenv                              # Generate .env with OPAQUE_SERVER_SETUP
 pnpm example:server:dev                      # Express server on :8089
-pnpm example:client-simple-webpack:dev       # Webpack client on :8080
+pnpm example:client-simple-vite:dev          # Vite client on :5173
 pnpm example:fullstack-simple-nextjs:dev     # Next.js fullstack
 ```
 

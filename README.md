@@ -184,20 +184,11 @@ pnpm example:server-with-password-reset:dev
 
 This example also supports the `DISABLE_FS`, `ENABLE_REDIS` and `REDIS_URL` env variables (see `server-simple` example above).
 
-### client-simple-webpack
-
-A client-side JS example login/registration form is located in `./examples/client-simple-webpack`.
-Expects the examples/server-simple to be running at `localhost:8089` (currently hardcoded).
-You can start the client with
-
-```
-pnpm example:client-simple-webpack:dev
-```
-
 ### client-simple-vite
 
-This is the same vanilla JS client example as in `client-simple-webpack` but uses vite instead of webpack.
-You can run it with
+A client-side JS example login/registration form built with Vite is located in `./examples/client-simple-vite`.
+Expects the examples/server-simple to be running at `localhost:8089` (currently hardcoded).
+You can start the client with
 
 ```
 pnpm example:client-simple-vite:dev
@@ -215,7 +206,7 @@ This example can also use a redis database through the `ENABLE_REDIS` and `REDIS
 
 ### client-with-password-reset
 
-This is the same as the client-simple-webpack example but with added password reset functionality.
+This is the same as the client-simple-vite example but with added password reset functionality.
 It expects the server-with-password-reset example to be running.
 Run with:
 
