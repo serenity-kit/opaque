@@ -7,6 +7,7 @@
     "examples/client-with-password-reset",
     "examples/client-simple-vite"
   ],
+  "exclude": ["**/node_modules", "**/playwright-report"],
   "compilerOptions": {
     "target": "es2016",
     "jsx": "preserve",
