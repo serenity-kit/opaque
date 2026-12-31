@@ -3,21 +3,21 @@
   "license": "MIT",
   "private": true,
   "devDependencies": {
-    "@babel/core": "^7.29.21",
-    "@babel/preset-env": "^7.29.20",
-    "@babel/preset-typescript": "^7.29.17",
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.8",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^2.31.1",
     "@playwright/test": "^1.66.1",
     "@rollup/plugin-wasm": "^6.3.0",
-    "@types/node": "25.9.13",
+    "@types/node": "26.6.12",
     "cross-env": "^10.1.0",
     "prettier": "^3.10.3",
     "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
     "shelljs": "^0.10.0",
     "typescript": "5.9.3",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "node ./bin/build.js && pnpm gen:dotenv",
