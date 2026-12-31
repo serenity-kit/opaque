@@ -10,7 +10,8 @@
   "compilerOptions": {
     "target": "es2016",
     "jsx": "preserve",
-    "module": "commonjs",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "allowJs": true,
     "checkJs": true,
     "esModuleInterop": true,

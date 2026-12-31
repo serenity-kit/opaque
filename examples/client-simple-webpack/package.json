@@ -11,9 +11,9 @@
     "@serenity-kit/opaque": "workspace:*"
   },
   "devDependencies": {
-    "copy-webpack-plugin": "^13.0.1",
-    "webpack": "^5.104.1",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.3"
+    "copy-webpack-plugin": "^14.0.0",
+    "webpack": "^5.114.4",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.4.1"
   }
 }
