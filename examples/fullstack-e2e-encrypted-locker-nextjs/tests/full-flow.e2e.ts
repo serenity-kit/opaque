@@ -1,13 +1,13 @@
 import { Dialog, Page, expect, test } from "@playwright/test";
 import { randomUUID } from "crypto";
 
-function waitForDialog(page: Page, f: () => Promise<void>): Promise<Dialog> {
-  return new Promise(async (resolve) => {
-    page.once("dialog", async (dialog) => {
-      resolve(dialog);
-    });
-    await f();
-  });
+async function waitForDialog(
+  page: Page,
+  f: () => Promise<void>,
+): Promise<Dialog> {
+  const pending = page.waitForEvent("dialog");
+  await f();
+  return pending;
 }
 
 async function fillForm(page: Page, name: string, password: string) {
@@ -61,6 +61,7 @@ test("cannot register same user ID more than once", async ({ page }) => {
     page.getByRole("button", { name: "Register" }).click(),
   );
   expect(dialog.message()).toContain("user already registered");
+  await dialog.dismiss();
 });
 
 test("saved locker is decrypted when the page loads", async ({ page }) => {
@@ -72,6 +73,8 @@ test("saved locker is decrypted when the page loads", async ({ page }) => {
   );
   expect(dialog.message()).toContain("Locker updated");
   await dialog.dismiss();
+  // Wait for the save handler’s router.refresh() before navigating in Firefox.
+  await expect(page.getByText("No Recovery Key set")).toBeVisible();
 
   await page.reload();
   await expect(page.locator("textarea")).toHaveValue("secret test code=1337");
