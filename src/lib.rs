@@ -1,6 +1,7 @@
 use argon2::{Algorithm, Argon2, ParamsBuilder, Version};
 use opaque_ke::ciphersuite::CipherSuite;
 use opaque_ke::errors::{InternalError, ProtocolError};
+use opaque_ke::generic_array::{ArrayLength, GenericArray};
 use opaque_ke::ksf::Ksf;
 use opaque_ke::{
     ClientLogin, ClientLoginFinishParameters, ClientRegistration,
@@ -11,7 +12,6 @@ use opaque_ke::{
 use rand_core::OsRng;
 
 use base64::{Engine as _, engine::general_purpose as b64};
-use generic_array::{ArrayLength, GenericArray};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use tsify::{Ts, Tsify};
