@@ -8,18 +8,28 @@
   "version": "1.1.1",
   "license": "MIT",
   "files": [
-    "index.d.ts",
-    "esm/index.js",
-    "cjs/index.js",
+    "esm",
+    "bin/index.js",
     "CHANGELOG.md"
   ],
-  "module": "esm/index.js",
-  "types": "index.d.ts",
-  "main": "cjs/index.js",
-  "browser": "esm/index.js",
-  "bin": "./bin/index.js",
-  "repository": "github:serenity-kit/opaque",
+  "types": "./esm/index.d.ts",
+  "main": "./esm/index.js",
+  "bin": "bin/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serenity-kit/opaque.git"
+  },
   "publishConfig": {
     "provenance": true
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "workerd": "./esm/worker.js",
+      "default": "./esm/index.js"
+    },
+    "./esm/index.js": "./esm/index.js",
+    "./package.json": "./package.json"
   }
 }

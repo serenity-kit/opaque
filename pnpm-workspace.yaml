@@ -10,3 +10,4 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
+  workerd: false

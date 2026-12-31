@@ -2,8 +2,9 @@
   "name": "opaque-monorepo",
   "private": true,
   "license": "MIT",
+  "type": "module",
   "scripts": {
-    "build": "node ./bin/build.js && pnpm gen:dotenv",
+    "build": "node ./bin/build.mjs && pnpm gen:dotenv",
     "gen:dotenv": "node ./bin/generate-dotenv.js",
     "example:fullstack-simple-nextjs:dev": "cd examples/fullstack-simple-nextjs && pnpm dev",
     "example:fullstack-e2e-locker-nextjs:dev": "cd examples/fullstack-e2e-encrypted-locker-nextjs && pnpm dev",
@@ -21,9 +22,11 @@
     "typecheck:fullstack-e2e-encrypted-locker-nextjs": "cd examples/fullstack-e2e-encrypted-locker-nextjs && tsc --noEmit",
     "lint": "oxlint --deny-warnings bin tests examples/fullstack-* examples/client-*",
     "format": "oxfmt --write .",
-    "format:check": "oxfmt --check ."
+    "format:check": "oxfmt --check .",
+    "check:packages": "node bin/check-packages.mjs"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@playwright/test": "^1.66.1",
@@ -32,14 +35,14 @@
     "cross-env": "^10.1.0",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
-    "rollup": "^4.71.1",
-    "rollup-plugin-dts": "^6.5.1",
-    "shelljs": "^0.10.0",
-    "typescript": "5.9.3",
-    "vitest": "^5.1.2"
+    "publint": "0.3.25",
+    "rollup": "5.2.1",
+    "typescript": "7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "4.177.0"
   },
   "engines": {
-    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
   },
   "packageManager": "pnpm@12.31.0"
 }
