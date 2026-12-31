@@ -1,7 +1,8 @@
 target/
-examples/client-simple-webpack/dist/
+dist/
 examples/server-simple/data.json
 pnpm-lock.yaml
 build/
 .next/
 playwright-report/
+test-results/

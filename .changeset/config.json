@@ -13,7 +13,6 @@
   "ignore": [
     "opaque-server-simple-example",
     "opaque-client-simple-vite-example",
-    "opaque-client-simple-webpack-example",
     "opaque-server-with-password-reset-example",
     "opaque-client-with-password-reset-example",
     "opaque-fullstack-simple-nextjs-example",

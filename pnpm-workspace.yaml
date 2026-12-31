@@ -2,7 +2,6 @@ packages:
   - build/p256
   - build/ristretto
   - examples/client-simple-vite
-  - examples/client-simple-webpack
   - examples/client-with-password-reset
   - examples/fullstack-e2e-encrypted-locker-nextjs
   - examples/fullstack-simple-nextjs

@@ -41,8 +41,8 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: "cd ../../examples/client-simple-webpack && pnpm dev",
-      url: "http://127.0.0.1:8080",
+      command: "cd ../../examples/client-simple-vite && pnpm dev",
+      url: "http://localhost:5173",
       // reuseExistingServer: !process.env.CI,
       reuseExistingServer: false,
     },

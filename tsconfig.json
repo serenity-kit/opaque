@@ -3,11 +3,10 @@
     "tests/**/*",
     "examples/server-simple",
     "examples/server-with-password-reset",
-    "examples/client-simple-webpack",
     "examples/client-with-password-reset",
     "examples/client-simple-vite"
   ],
-  "exclude": ["**/node_modules", "**/playwright-report"],
+  "exclude": ["**/node_modules", "**/dist", "**/playwright-report"],
   "compilerOptions": {
     "target": "es2016",
     "jsx": "preserve",

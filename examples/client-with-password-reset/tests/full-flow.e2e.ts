@@ -31,7 +31,7 @@ async function registerUser(page: Page, name: string, password: string) {
 }
 
 test("full registration & login flow", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto("http://localhost:5173/");
 
   await registerUser(page, "jane_doe", "hunter42");
 
@@ -49,7 +49,7 @@ test("full registration & login flow", async ({ page }) => {
 });
 
 test("forgot password with unknown user", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto("http://localhost:5173/");
   await page.getByText("Forgot password?").click();
   const container = page.getByTestId("password_reset_request");
   await container.isVisible();
@@ -64,7 +64,7 @@ test("forgot password with unknown user", async ({ page }) => {
 });
 
 test("forgot password with invalid reset code", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto("http://localhost:5173/");
 
   await registerUser(page, "foo_bar", "hunter42");
 
@@ -86,7 +86,7 @@ test("forgot password with invalid reset code", async ({ page }) => {
 });
 
 test("forgot password happy path", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto("http://localhost:5173/");
 
   await registerUser(page, "john_doe", "hunter42");
 

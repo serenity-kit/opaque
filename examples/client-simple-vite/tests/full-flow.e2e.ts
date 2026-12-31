@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("full registration & login flow", async ({ page }) => {
-  await page.goto("http://localhost:8080/");
+  await page.goto("http://localhost:5173/");
   await page.getByPlaceholder("Username").click();
   await page.getByPlaceholder("Username").fill("jane_doe");
   await page.getByPlaceholder("Username").press("Tab");
