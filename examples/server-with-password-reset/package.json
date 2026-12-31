@@ -2,6 +2,9 @@
   "name": "opaque-server-with-password-reset-example",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "node ./src/server.js"
+  },
   "dependencies": {
     "@serenity-kit/opaque": "workspace:*",
     "cookie-parser": "^1.4.7",
@@ -10,9 +13,6 @@
     "express-rate-limit": "^8.7.6",
     "redis": "^6.4.0",
     "zod": "^4.6.7"
-  },
-  "scripts": {
-    "dev": "node ./src/server.js"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

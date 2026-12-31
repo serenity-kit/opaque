@@ -8,3 +8,4 @@ node_modules
 !/build/*/package.json
 !/build/*/CHANGELOG.md
 .env
+/.claude/settings.local.json
