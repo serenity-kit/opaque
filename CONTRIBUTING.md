@@ -6,29 +6,14 @@ We want this community to be friendly and respectful to each other. Please follo
 
 ## Development workflow
 
-Prerequisites:
-
-- pnpm
-- rust toolchain
-- rust target `wasm32-unknown-unknown`
-- wasm-bindgen
-
-You can install wasm-bindgen with:
+Use the Node version from `.node-version`, the pnpm version in `package.json`
+and rustup. Rustup reads `rust-toolchain.toml` and installs the WASM target.
+Install the CLI matching `Cargo.lock` after cloning or updating wasm-bindgen.
 
 ```sh
-cargo install wasm-bindgen-cli
-```
-
-The `wasm32-unknown-unknown` target can be installed with:
-
-```sh
-rustup target add wasm32-unknown-unknown
-```
-
-To run the build you can run
-
-```sh
-pnpm install
+version=$(cargo tree --locked -p wasm-bindgen --depth 0 --prefix none)
+cargo install wasm-bindgen-cli --locked --version "${version#wasm-bindgen v}"
+pnpm install --frozen-lockfile
 pnpm build
 ```
 

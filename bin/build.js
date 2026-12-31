@@ -91,12 +91,12 @@ function fixArrayGeneric(filePath) {
 }
 
 function build_wbg() {
-  sh.exec("cargo build --target=wasm32-unknown-unknown --release");
+  sh.exec("cargo build --locked --target=wasm32-unknown-unknown --release");
   sh.exec(
     "wasm-bindgen --out-dir=build/wbg_ristretto --target=web --omit-default-module-path target/wasm32-unknown-unknown/release/opaque.wasm",
   );
   sh.exec(
-    "cargo build --target=wasm32-unknown-unknown --release --features p256",
+    "cargo build --locked --target=wasm32-unknown-unknown --release --features p256",
   );
   sh.exec(
     "wasm-bindgen --out-dir=build/wbg_p256 --target=web --omit-default-module-path target/wasm32-unknown-unknown/release/opaque.wasm",

@@ -1,0 +1,15 @@
+name: Install WASM build tools
+description: Use the prebuilt CLI that matches the locked wasm-bindgen crate
+runs:
+  using: composite
+  steps:
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+    - id: bindgen
+      shell: bash
+      run: |
+        crate=$(cargo tree --locked -p wasm-bindgen --depth 0 --prefix none)
+        echo "version=${crate#wasm-bindgen v}" >> "$GITHUB_OUTPUT"
+    - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+      with:
+        tool: wasm-bindgen@${{ steps.bindgen.outputs.version }}
+        fallback: none
