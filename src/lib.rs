@@ -2,15 +2,15 @@ use argon2::{Algorithm, Argon2, ParamsBuilder, Version};
 use opaque_ke::ciphersuite::CipherSuite;
 use opaque_ke::errors::{InternalError, ProtocolError};
 use opaque_ke::ksf::Ksf;
-use opaque_ke::rand::rngs::OsRng;
 use opaque_ke::{
     ClientLogin, ClientLoginFinishParameters, ClientRegistration,
     ClientRegistrationFinishParameters, CredentialFinalization, CredentialRequest,
     CredentialResponse, Identifiers, RegistrationRequest, RegistrationResponse, ServerLogin,
     ServerLoginParameters, ServerRegistration, ServerSetup,
 };
+use rand_core::OsRng;
 
-use base64::{engine::general_purpose as b64, Engine as _};
+use base64::{Engine as _, engine::general_purpose as b64};
 use generic_array::{ArrayLength, GenericArray};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
