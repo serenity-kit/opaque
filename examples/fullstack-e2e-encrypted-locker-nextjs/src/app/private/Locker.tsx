@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../Button";
 import { requireExportKey, requireSessionKey } from "../utils/auth";
 import { logout } from "../utils/client";
+import type { Locker as EncryptedLocker } from "../utils/locker";
 import { createLocker } from "../utils/locker/client/createLocker";
 import { decryptLocker } from "../utils/locker/client/decryptLocker";
 import useLockerRequestState from "./useLockerRequest";
@@ -43,37 +44,23 @@ function LockerForm({
   );
 }
 
-function useRequireExportKeyOrRedirect() {
-  const router = useRouter();
-  const requireOrRedirect = useCallback(() => {
-    try {
-      return requireExportKey();
-    } catch (err) {
-      logout().finally(() => router.replace("/"));
-    }
-  }, [router]);
-  return requireOrRedirect;
+// Returns null if there is no export key to decrypt the locker with.
+function decryptSecret(locker: EncryptedLocker | null | undefined) {
+  if (!locker) return "";
+  let exportKey: string;
+  try {
+    exportKey = requireExportKey();
+  } catch {
+    return null;
+  }
+  console.log("decrypting locker payload", exportKey, locker);
+  const secret = decryptLocker({ locker, exportKey });
+  if (typeof secret !== "string") throw new TypeError();
+  return secret;
 }
 
 export default function Locker() {
   const lockerState = useLockerRequestState();
-  const [secret, setSecret] = useState("");
-  const requireExportKeyOrRedirect = useRequireExportKeyOrRedirect();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (lockerState.isLoading) return;
-    if (lockerState.data) {
-      const exportKey = requireExportKeyOrRedirect();
-      if (!exportKey) return;
-      console.log("decrypting locker payload", exportKey, lockerState.data);
-      const secret = decryptLocker({ locker: lockerState.data, exportKey });
-      if (typeof secret !== "string") throw new TypeError();
-      setSecret(secret);
-    } else {
-      setSecret("");
-    }
-  }, [lockerState, requireExportKeyOrRedirect]);
 
   if (lockerState.isLoading)
     return (
@@ -89,6 +76,28 @@ export default function Locker() {
       </div>
     );
   }
+
+  return <LoadedLocker locker={lockerState.data} />;
+}
+
+// Only rendered in the browser once the locker request has finished, so the
+// initial state can read the export key from sessionStorage.
+function LoadedLocker({
+  locker,
+}: {
+  locker: EncryptedLocker | null | undefined;
+}) {
+  const router = useRouter();
+  const [secret, setSecret] = useState(() => decryptSecret(locker));
+  const isMissingExportKey = secret === null;
+
+  useEffect(() => {
+    if (isMissingExportKey) {
+      logout().finally(() => router.replace("/"));
+    }
+  }, [isMissingExportKey, router]);
+
+  if (isMissingExportKey) return null;
 
   return (
     <LockerForm

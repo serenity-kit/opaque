@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
   });
 }
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   const db = await database;
 
   return withUserSession(db, async (session) => {

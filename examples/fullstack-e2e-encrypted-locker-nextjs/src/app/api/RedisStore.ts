@@ -95,7 +95,7 @@ export default class RedisStore implements Datastore {
   }
 
   async getRecovery(name: string) {
-    let rawRecoveryLockbox = await this.client.hGetAll(`recovery:${name}`);
+    const rawRecoveryLockbox = await this.client.hGetAll(`recovery:${name}`);
     try {
       const recoveryLockbox = RecoveryLockbox.parse(rawRecoveryLockbox);
       const registrationRecord = await this.client.get(
@@ -105,7 +105,7 @@ export default class RedisStore implements Datastore {
         return null;
       }
       return { recoveryLockbox, registrationRecord };
-    } catch (err) {
+    } catch {
       // this should only happen if the entry doesn't exist
       // so we can just return null here instead of raising an error
       return null;

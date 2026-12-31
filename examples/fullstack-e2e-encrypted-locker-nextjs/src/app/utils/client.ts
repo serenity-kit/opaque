@@ -1,15 +1,11 @@
 import * as opaque from "@serenity-kit/opaque";
 import { createRecoveryLockbox } from "./locker/client/createRecoveryLockbox";
 
-export async function request(
-  method: string,
-  path: string,
-  body: any = undefined,
-) {
+export async function request(method: string, path: string, body?: unknown) {
   console.log(`${method} ${path}`, body);
   const res = await fetch(`${path}`, {
     method,
-    body: body && JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
     headers: { "Content-Type": "application/json" },
   });
   if (!res.ok) {

@@ -16,7 +16,7 @@ export const isValidLocker = ({ locker, sessionKey }: IsValidLockerParams) => {
       serverVerificationMacContent,
       sodium.from_base64(sessionKey).subarray(0, sodium.crypto_auth_KEYBYTES),
     );
-  } catch (err) {
+  } catch {
     return false;
   }
 };

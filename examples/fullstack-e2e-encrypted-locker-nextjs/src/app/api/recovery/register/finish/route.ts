@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
       const values = RecoveryRegisterFinish.parse(rawValues);
       recoveryLockbox = values.recoveryLockbox;
       registrationRecord = values.registrationRecord;
-    } catch (err) {
+    } catch {
       return NextResponse.json(
         { error: "Invalid input values" },
         { status: 400 },

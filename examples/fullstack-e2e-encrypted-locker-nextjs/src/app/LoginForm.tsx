@@ -46,7 +46,7 @@ export default function LoginForm() {
             } else {
               setShowError(true);
             }
-          } catch (err) {
+          } catch {
             setShowError(true);
           }
           setDisabled(false);

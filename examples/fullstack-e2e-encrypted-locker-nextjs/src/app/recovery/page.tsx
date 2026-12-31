@@ -1,3 +1,4 @@
+import Link from "next/link";
 import RecoveryForm from "./RecoveryForm";
 
 export default function Recovery() {
@@ -6,9 +7,9 @@ export default function Recovery() {
       <h1 className="text-xl font-semibold">Recover Locker</h1>
       <RecoveryForm />
       <div>
-        <a href="/" className="text-blue-500 text-sm hover:underline">
+        <Link href="/" className="text-blue-500 text-sm hover:underline">
           Go back
-        </a>
+        </Link>
       </div>
     </div>
   );

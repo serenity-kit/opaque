@@ -63,6 +63,25 @@ test("cannot register same user ID more than once", async ({ page }) => {
   expect(dialog.message()).toContain("user already registered");
 });
 
+test("saved locker is decrypted when the page loads", async ({ page }) => {
+  const userName = randomUUID();
+  await registerUser(page, userName, "test");
+  await page.locator("textarea").fill("secret test code=1337");
+  const dialog = await waitForDialog(page, () =>
+    page.getByRole("button", { name: "Save" }).click(),
+  );
+  expect(dialog.message()).toContain("Locker updated");
+  await dialog.dismiss();
+
+  await page.reload();
+  await expect(page.locator("textarea")).toHaveValue("secret test code=1337");
+
+  // without the export key the locker can't be decrypted
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
+});
+
 test("locker recovery", async ({ page }) => {
   // register new user
   const userName = randomUUID();

@@ -90,7 +90,7 @@ it("should throw an error for invalid lockerSecretKey", () => {
 it("should throw an error for invalid data", () => {
   expect(() =>
     createLocker({
-      // @ts-expect-error
+      // @ts-expect-error data must be a string or Uint8Array
       data: new Date(),
       exportKey,
       sessionKey,
