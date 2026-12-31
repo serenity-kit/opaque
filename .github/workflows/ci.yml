@@ -52,6 +52,7 @@ jobs:
         with:
           name: packages
           path: build
+      - run: pnpm check:packages
       - run: pnpm test
 
   examples:

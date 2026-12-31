@@ -1,5 +1,5 @@
-import * as opaqueP256 from "../build/p256";
-import * as opaqueRistretto from "../build/ristretto";
+import * as opaqueP256 from "../build/p256/esm/index.js";
+import * as opaqueRistretto from "../build/ristretto/esm/index.js";
 import { beforeAll, describe, expect, test } from "vitest";
 
 const opaque =

@@ -1,5 +1,5 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
 // `changeset version` writes one changelog per published package. Both packages
 // are always released in lockstep with identical entries, so the ristretto one
@@ -12,7 +12,7 @@ Both packages are released together and share the same version and entries.
 `;
 
 function main() {
-  const baseDir = path.join(__dirname, "..");
+  const baseDir = path.join(import.meta.dirname, "..");
   const source = path.join(baseDir, "build", "ristretto", "CHANGELOG.md");
 
   if (!fs.existsSync(source)) {

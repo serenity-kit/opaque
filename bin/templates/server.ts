@@ -9,7 +9,7 @@ export {
   finishServerLogin as finishLogin,
   createServerRegistrationResponse as createRegistrationResponse,
   getServerPublicKey as getPublicKey,
-} from "./opaque";
+} from "./opaque.js";
 
 export type {
   StartServerLoginParams as LoginStartParams,
@@ -18,4 +18,4 @@ export type {
   FinishServerLoginResult as LoginFinishResult,
   CreateServerRegistrationResponseParams as CreateRegistrationResponseParams,
   CreateServerRegistrationResponseResult as CreateRegistrationResponseResult,
-} from "./opaque";
+} from "./opaque.js";
