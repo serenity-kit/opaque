@@ -1,12 +1,5 @@
 import { execFileSync } from "node:child_process";
-import {
-  chmodSync,
-  copyFileSync,
-  cpSync,
-  mkdirSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { chmodSync, copyFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
 import { rollup } from "rollup";
 import { wasm } from "@rollup/plugin-wasm";
 
@@ -53,8 +46,6 @@ async function build(curve) {
   );
   cpSync("bin/templates", bindings, { recursive: true });
 
-  // Compile the public wrapper and keep its declarations alongside the
-  // wasm-bindgen types. Relative .js specifiers work in both module formats.
   run(
     process.execPath,
     "node_modules/typescript/bin/tsc",
@@ -71,33 +62,24 @@ async function build(curve) {
     `${bindings}/index.ts`,
   );
 
-  for (const [format, entry] of [
-    ["esm", "index"],
-    ["cjs", "api"],
-  ]) {
-    const dir = `${pkg}/${format}`;
-    const bundle = await rollup({
-      input: `${bindings}/${entry}.js`,
-      plugins: [wasm({ maxFileSize: Infinity, targetEnv: "auto-inline" })],
-    });
-    try {
-      rmSync(dir, { recursive: true, force: true });
-      await bundle.write({ file: `${dir}/index.js`, format });
-    } finally {
-      await bundle.close();
-    }
-    copyFileSync(`${bindings}/${entry}.d.ts`, `${dir}/index.d.ts`);
-    copyFileSync(`${bindings}/bundler/opaque.d.ts`, `${dir}/opaque.d.ts`);
-    for (const name of ["client", "server"]) {
-      copyFileSync(`${bindings}/${name}.d.ts`, `${dir}/${name}.d.ts`);
-    }
+  const dir = `${pkg}/esm`;
+  rmSync(dir, { recursive: true, force: true });
+  const bundle = await rollup({
+    input: `${bindings}/index.js`,
+    plugins: [wasm({ maxFileSize: Infinity, targetEnv: "auto-inline" })],
+  });
+  try {
+    await bundle.write({ file: `${dir}/index.js`, format: "esm" });
+  } finally {
+    await bundle.close();
   }
 
-  copyFileSync(`${bindings}/api.d.ts`, `${pkg}/esm/api.d.ts`);
-  writeFileSync(`${pkg}/esm/package.json`, '{"type":"module"}\n');
-  writeFileSync(`${pkg}/index.d.ts`, 'export * from "./cjs/index.js";\n');
+  copyFileSync(`${bindings}/bundler/opaque.d.ts`, `${dir}/opaque.d.ts`);
+  for (const name of ["index", "client", "server"]) {
+    copyFileSync(`${bindings}/${name}.d.ts`, `${dir}/${name}.d.ts`);
+  }
   mkdirSync(`${pkg}/bin`, { recursive: true });
-  copyFileSync("bin/cli.cjs", `${pkg}/bin/index.js`);
+  copyFileSync("bin/cli.js", `${pkg}/bin/index.js`);
   chmodSync(`${pkg}/bin/index.js`, 0o755);
   for (const file of ["README.md", "LICENSE"])
     copyFileSync(file, `${pkg}/${file}`);

@@ -8,16 +8,12 @@
   "version": "1.1.1",
   "license": "MIT",
   "files": [
-    "index.d.ts",
     "esm",
-    "cjs",
     "bin/index.js",
     "CHANGELOG.md"
   ],
-  "module": "esm/index.js",
-  "types": "index.d.ts",
-  "main": "cjs/index.js",
-  "browser": "esm/index.js",
+  "types": "./esm/index.d.ts",
+  "main": "./esm/index.js",
   "bin": "bin/index.js",
   "repository": {
     "type": "git",
@@ -26,35 +22,13 @@
   "publishConfig": {
     "provenance": true
   },
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
-      "import": {
-        "types": "./esm/index.d.ts",
-        "default": "./esm/index.js"
-      },
-      "require": {
-        "types": "./cjs/index.d.ts",
-        "default": "./cjs/index.js"
-      },
+      "types": "./esm/index.d.ts",
       "default": "./esm/index.js"
     },
-    "./package.json": "./package.json",
-    "./esm": {
-      "require": "./cjs/index.js",
-      "default": "./esm/index.js"
-    },
-    "./esm/index": {
-      "require": "./cjs/index.js",
-      "default": "./esm/index.js"
-    },
-    "./esm/index.js": {
-      "require": "./cjs/index.js",
-      "default": "./esm/index.js"
-    },
-    "./cjs": "./cjs/index.js",
-    "./cjs/index": "./cjs/index.js",
-    "./cjs/index.js": "./cjs/index.js",
-    "./*": "./*"
+    "./esm/index.js": "./esm/index.js",
+    "./package.json": "./package.json"
   }
 }

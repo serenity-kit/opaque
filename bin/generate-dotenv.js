@@ -1,6 +1,6 @@
-const fs = require("fs");
-const path = require("path");
-const opaque = require("../build/ristretto");
+import fs from "node:fs";
+import path from "node:path";
+import * as opaque from "../build/ristretto/esm/index.js";
 
 function fileExists(file) {
   try {
@@ -12,7 +12,7 @@ function fileExists(file) {
 }
 
 async function main() {
-  const baseDir = path.join(__dirname, "..");
+  const baseDir = path.join(import.meta.dirname, "..");
   const envFile = path.join(baseDir, ".env");
 
   if (fileExists(envFile) && !process.argv.includes("--force")) {

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,20 +20,24 @@ try {
         "--types",
         "node",
         `build/${curve}/esm/index.d.ts`,
-        `build/${curve}/cjs/index.d.ts`,
       ],
       { stdio: "inherit" },
     );
-    const [{ filename, name }] = JSON.parse(
+    const [{ filename, name, files }] = JSON.parse(
       execFileSync(
         "npm",
         ["pack", "./build/" + curve, "--json", "--pack-destination", cwd],
         { encoding: "utf8" },
       ),
     );
+    for (const file of files) {
+      assert.doesNotMatch(file.path, /^(?:cjs\/)|\.cjs$/);
+    }
     const tarball = join(cwd, filename);
     execFileSync("publint", ["--strict", tarball], { stdio: "inherit" });
-    execFileSync("attw", [tarball], { stdio: "inherit" });
+    execFileSync("attw", ["--profile", "esm-only", tarball], {
+      stdio: "inherit",
+    });
     execFileSync(
       "npm",
       [

@@ -1,5 +1,5 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
 // Packages in a `fixed` group are always bumped together, but `changeset
 // version` only writes a changelog entry for the packages a changeset names.
@@ -11,7 +11,7 @@ const path = require("path");
 const BUMP_TYPES = ["none", "patch", "minor", "major"];
 
 function main() {
-  const changesetDir = path.join(__dirname, "..", ".changeset");
+  const changesetDir = path.join(import.meta.dirname, "..", ".changeset");
   const config = JSON.parse(
     fs.readFileSync(path.join(changesetDir, "config.json"), "utf8"),
   );
