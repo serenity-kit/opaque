@@ -1,0 +1,33 @@
+name: Check release commit
+
+on: workflow_call
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require successful CI on the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Select the main branch to run this workflow."
+            exit 1
+          fi
+          repo="repos/$GITHUB_REPOSITORY"
+          main=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            echo "::error::The main branch has moved. Start a new run."
+            exit 1
+          fi
+          ci=$(gh api "$repo/actions/workflows/ci.yml/runs?event=push&branch=main&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+          if [[ "$ci" != success ]]; then
+            echo "::error::Wait for main CI to pass for $GITHUB_SHA before starting a new run."
+            exit 1
+          fi
