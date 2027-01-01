@@ -9,6 +9,7 @@ export {
   finishServerLogin as finishLogin,
   createServerRegistrationResponse as createRegistrationResponse,
   getServerPublicKey as getPublicKey,
+  migratePreV1ServerSetup as migratePreV1Setup,
 } from "./opaque.js";
 
 export type {

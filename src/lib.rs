@@ -2,6 +2,8 @@ use argon2::{Algorithm, Argon2, ParamsBuilder, Version};
 use opaque_ke::ciphersuite::CipherSuite;
 use opaque_ke::errors::{InternalError, ProtocolError};
 use opaque_ke::generic_array::{ArrayLength, GenericArray};
+use opaque_ke::key_exchange::KeyExchange;
+use opaque_ke::keypair::PrivateKey;
 use opaque_ke::ksf::Ksf;
 use opaque_ke::{
     ClientLogin, ClientLoginFinishParameters, ClientRegistration,
@@ -196,6 +198,40 @@ pub fn get_server_public_key(data: String) -> Result<String, JsError> {
     let server_setup = decode_server_setup(data)?;
     let pub_key = server_setup.keypair().public().serialize();
     Ok(BASE64.encode(pub_key))
+}
+
+/// Converts a 0.9.x server setup to the format introduced in 1.0.0.
+/// Run once using the same curve. Ristretto255 setups have no version tag
+/// and some values are valid in both formats.
+#[wasm_bindgen(js_name = migratePreV1ServerSetup)]
+pub fn migrate_pre_v1_server_setup(data: &str) -> Result<String, JsError> {
+    type Group = <<DefaultCipherSuite as CipherSuite>::KeyExchange as KeyExchange>::Group;
+    // 0.9.x stored the OPRF seed, server private key and dummy private key.
+    // Only the last field changed in 1.0.0, to the dummy public key.
+    let seed_len = if cfg!(feature = "p256") { 32 } else { 64 };
+    let key_len = 32;
+    let mut bytes = base64_decode("serverSetup", data.trim())?;
+    let invalid_setup = || {
+        if ServerSetup::<DefaultCipherSuite>::deserialize(&bytes)
+            .is_ok_and(|setup| setup.serialize().as_slice() == bytes)
+        {
+            JsError::new("serverSetup already uses the 1.0.0 format")
+        } else {
+            JsError::new("Expected a 0.9.x serverSetup from the same package and curve")
+        }
+    };
+    if bytes.len() != seed_len + 2 * key_len {
+        return Err(invalid_setup());
+    }
+
+    let dummy_offset = seed_len + key_len;
+    let dummy =
+        PrivateKey::<Group>::deserialize(&bytes[dummy_offset..]).map_err(|_| invalid_setup())?;
+    bytes.truncate(dummy_offset);
+    bytes.extend_from_slice(&dummy.public_key().serialize());
+    ServerSetup::<DefaultCipherSuite>::deserialize(&bytes)
+        .map_err(from_protocol_error("deserialize migrated serverSetup"))?;
+    Ok(BASE64.encode(bytes))
 }
 
 #[derive(Debug, Serialize, Deserialize, Tsify)]
