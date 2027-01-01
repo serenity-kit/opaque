@@ -27,11 +27,40 @@ npm install @serenity-kit/opaque
 import * as opaque from "@serenity-kit/opaque";
 ```
 
-Version 2 ships ES modules only. If you imported from a `cjs` subpath in
-version 1, switch to the package name. CommonJS applications on Node 22.12+
-can still use `const opaque = require("@serenity-kit/opaque")`. With either
-loading style, await `opaque.ready` before using the API. The same applies
-to `@serenity-kit/opaque-p256`.
+Wait for `opaque.ready` before calling the client or server API.
+
+### Upgrading from 1.x to 2.x
+
+Version 2 ships ES modules only. **Keep your existing server setup and registration records.**
+Continue using the same package on both sides (`@serenity-kit/opaque` for Ristretto255
+or `@serenity-kit/opaque-p256` for P-256), user identifiers and key stretching settings.
+Generating a fresh server setup during the upgrade would prevent existing users from logging in.
+
+If you already import the package by name, keep that import. Replace paths such
+as `@serenity-kit/opaque/cjs/index.js` with the package name. The old
+`/esm/index.js` path remains available, but using the package name also lets
+Wrangler select the Workers entry. TypeScript resolves the declarations from
+the package root.
+
+CommonJS applications on Node 22.12+ can keep using `require()`. The following
+example wraps initialization in an async function so it works in a `.cjs` file.
+
+```js
+const opaque = require("@serenity-kit/opaque");
+
+async function getServerPublicKey(serverSetup) {
+  await opaque.ready;
+  return opaque.server.getPublicKey(serverSetup);
+}
+```
+
+If your runtime cannot load ES modules through `require()`, use
+`const opaque = await import("@serenity-kit/opaque")` inside an async function
+and then await `opaque.ready`.
+
+Before rolling out, test a login with a 1.x test account against the updated
+server. If you use the export key to protect data, confirm that the account
+can still open data saved before the upgrade.
 
 ### Cloudflare Workers
 
