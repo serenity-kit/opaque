@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - Cargo.lock
+      - Cargo.toml
       - pnpm-lock.yaml
       - .github/workflows/audit.yml
   schedule:
@@ -20,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: ./.github/actions/setup-node
       - run: pnpm audit --audit-level high
@@ -27,4 +29,26 @@ jobs:
         with:
           tool: cargo-audit@0.23.0
           fallback: none
-      - run: cargo audit
+      - name: Audit the full Rust dependency tree
+        if: github.event_name != 'pull_request'
+        run: cargo audit
+      - name: Check for newly introduced Rust advisories
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          # The first parent of GitHub's test merge is the PR base.
+          git show HEAD^1:Cargo.lock > "$RUNNER_TEMP/base.lock"
+          findings() {
+            # cargo audit exits 1 for vulnerabilities. Require a valid report.
+            cargo audit --file "$1" --json > "$2.json" || test "$?" -eq 1
+            jq -e '.vulnerabilities.list | type == "array"' "$2.json" >/dev/null
+            jq -r '.vulnerabilities.list[] | [.advisory.id, .package.name, .package.version] | @tsv' "$2.json" | sort -u > "$2"
+          }
+          findings "$RUNNER_TEMP/base.lock" "$RUNNER_TEMP/base"
+          findings Cargo.lock "$RUNNER_TEMP/head"
+          while read -r finding; do
+            echo "::warning file=Cargo.lock::Existing advisory $finding"
+          done < <(comm -12 "$RUNNER_TEMP/base" "$RUNNER_TEMP/head")
+          comm -13 "$RUNNER_TEMP/base" "$RUNNER_TEMP/head" > "$RUNNER_TEMP/new"
+          cat "$RUNNER_TEMP/new"
+          test ! -s "$RUNNER_TEMP/new"
