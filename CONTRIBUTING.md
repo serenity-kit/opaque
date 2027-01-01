@@ -51,9 +51,9 @@ Is managed via Changesets and the Github CI. This means every change should also
 npx changeset
 ```
 
-You can bump a version running the `Bump Package Version` action here: https://github.com/serenity-kit/opaque/actions/workflows/bump-version.yml
+Once CI passes on the latest commit on `main`, run [Bump Package Version](https://github.com/serenity-kit/opaque/actions/workflows/bump-version.yml) on that branch.
 
-It opens a `Version Packages` pull request which bumps both packages and turns the pending changesets into changelog entries.
+It opens a `Version Packages` pull request which bumps both packages and turns the pending changesets into changelog entries. Review the diff and approve the workflow runs on the bot PR if GitHub prompts you. Merge after all required checks pass.
 
 ## Changelog
 
@@ -63,9 +63,7 @@ Both packages always get the same entry. If a changeset names only one of them, 
 
 ## Publish
 
-Is managed via the Github CI
-
-You can publish running the `Release` action here: https://github.com/serenity-kit/opaque/actions/workflows/release.yml
+After the version PR merges and CI passes on `main`, run [Release](https://github.com/serenity-kit/opaque/actions/workflows/release.yml) on `main`. Both workflows reject stale commits, other branches and commits without successful push CI.
 
 Besides publishing to npm this also creates a git tag and a Github release per package, using the changelog entry of the released version as release notes.
 

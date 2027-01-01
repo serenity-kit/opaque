@@ -2,13 +2,18 @@ name: Bump Package Version
 
 on: workflow_dispatch
 
-concurrency: ${{ github.workflow }}-${{ github.ref }}
+concurrency: changesets-${{ github.ref }}
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
+  check:
+    uses: ./.github/workflows/release-check.yml
+
   bump-version:
+    needs: check
     permissions:
       contents: write
       pull-requests: write
