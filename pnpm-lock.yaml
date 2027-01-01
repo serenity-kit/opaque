@@ -206,6 +206,12 @@ importers:
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
+      opaque-p256-v1:
+        specifier: npm:@serenity-kit/opaque-p256@1.1.1
+        version: '@serenity-kit/opaque-p256@1.1.1'
+      opaque-v1:
+        specifier: npm:@serenity-kit/opaque@1.1.1
+        version: '@serenity-kit/opaque@1.1.1'
       oxfmt:
         specifier: 0.85.0
         version: 0.85.0
@@ -1780,6 +1786,14 @@ packages:
     resolution: {integrity: sha512-WrLwQSmETRyVHHNJ8Qq8gERnJMXShdPe53Lb6vbNVUd/NAxkfJL6vbmdBaWATbF+l4XdxCIhiksYqn0Dn7mnlg==}
     cpu: [x64]
     os: [win32]
+
+  '@serenity-kit/opaque-p256@1.1.1':
+    resolution: {integrity: sha512-xRutwz/G5c5WIaB24pwpZjNq576IQVcemh3hr+35beEoEEOmImmzZa1/hXFn1HIksyL2RIZBw2K/78UuMKallQ==}
+    hasBin: true
+
+  '@serenity-kit/opaque@1.1.1':
+    resolution: {integrity: sha512-aWCeymLcxXMtEhvsZJiPc3iFhuzC0fHinuhrD1UvVAZ2rxtENmOsTr3ElxMwrgiFF1bZ1sEILUyuZWtvm6TMzA==}
+    hasBin: true
 
   '@sindresorhus/is@4.6.0':
     resolution: {integrity: sha512-t09vSN3MdfsyCHoFcTRCH/iUtG7OJ0CsjzB8cjAmKc/va/kIgeDI/TxsigdncE/4be734m0cvIYwNaV4i2XqAw==}
@@ -4076,6 +4090,10 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@5.2.1':
     optional: true
+
+  '@serenity-kit/opaque-p256@1.1.1': {}
+
+  '@serenity-kit/opaque@1.1.1': {}
 
   '@sindresorhus/is@4.6.0': {}
 
