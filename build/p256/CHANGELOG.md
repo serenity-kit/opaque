@@ -1,5 +1,27 @@
 # @serenity-kit/opaque-p256
 
+## 2.0.0
+
+### Major Changes
+
+- [#207](https://github.com/serenity-kit/opaque/pull/207) [`2304c91`](https://github.com/serenity-kit/opaque/commit/2304c916c8e0d4cd45a3f1f66226a7ce36e8ecfa) Thanks [@nikgraf](https://github.com/nikgraf)! - Publish both packages as ESM only. Replace imports from `cjs` subpaths with the package root. CommonJS callers on Node 22.12+ can still use `require()` with the package name. Both loading styles share the same `ready` promise. Continue to await it before using the API. Keep your 1.x server setup and registration records. See the [1.x upgrade guide](https://github.com/serenity-kit/opaque#upgrading-from-1x-to-2x).
+
+### Minor Changes
+
+- [#209](https://github.com/serenity-kit/opaque/pull/209) [`d5f1b3e`](https://github.com/serenity-kit/opaque/commit/d5f1b3e42f41f27d458f5853f0f7a7e515b01563) Thanks [@nikgraf](https://github.com/nikgraf)! - Support Cloudflare Workers through the `workerd` export condition. Wrangler bundles a separate WebAssembly module for each curve.
+
+- [#212](https://github.com/serenity-kit/opaque/pull/212) [`8438003`](https://github.com/serenity-kit/opaque/commit/84380030831678f1998c7b1c94e7166a0bfb1435) Thanks [@nikgraf](https://github.com/nikgraf)! - Add `server.migratePreV1Setup` and the `migrate-pre-v1-server-setup` CLI command to convert a 0.9.x server setup to the format introduced in 1.0.0. Run the conversion once with the same package that created the setup. Existing registration records and export keys stay valid. Setups created with 1.x need no conversion for 2.x.
+
+### Patch Changes
+
+- [#208](https://github.com/serenity-kit/opaque/pull/208) [`4459a4d`](https://github.com/serenity-kit/opaque/commit/4459a4d7d89ffc28b64024f19bf1ff30e02fc4a0) Thanks [@nikgraf](https://github.com/nikgraf)! - Reduce the size of the embedded WebAssembly modules by enabling link-time optimization and stripping debug names.
+
+- [#210](https://github.com/serenity-kit/opaque/pull/210) [`4ecc001`](https://github.com/serenity-kit/opaque/commit/4ecc001ee1515cc2916c90276833b69d8c85755b) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update Argon2 to 0.6.0 and Serde to 1.0.230 in both WebAssembly builds.
+
+- [#211](https://github.com/serenity-kit/opaque/pull/211) [`f16977b`](https://github.com/serenity-kit/opaque/commit/f16977be4ee1fe681786d7e508ea4c11a880f2f4) Thanks [@nikgraf](https://github.com/nikgraf)! - Update curve25519-dalek to 4.1.4 and serde_json to 1.0.158 in the Rust dependency lockfile.
+
+- [#208](https://github.com/serenity-kit/opaque/pull/208) [`4459a4d`](https://github.com/serenity-kit/opaque/commit/4459a4d7d89ffc28b64024f19bf1ff30e02fc4a0) Thanks [@nikgraf](https://github.com/nikgraf)! - Build the WebAssembly bindings with wasm-bindgen 0.2.132 and update base64 to 0.23.1.
+
 ## 1.1.1
 
 ### Patch Changes
