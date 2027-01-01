@@ -2,6 +2,8 @@
 
 ## 2.0.0
 
+**P-256 security advisory.** The WASM in `@serenity-kit/opaque-p256` still includes `crypto-bigint` 0.5.5, which is covered by [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). The advisory concerns timing variability. Its impact on the compiled WASM has not been established. Upgrading from 1.1.1 to 2.0.0 does not resolve this advisory.
+
 ### Major Changes
 
 - [#207](https://github.com/serenity-kit/opaque/pull/207) [`2304c91`](https://github.com/serenity-kit/opaque/commit/2304c916c8e0d4cd45a3f1f66226a7ce36e8ecfa) Thanks [@nikgraf](https://github.com/nikgraf)! - Publish both packages as ESM only. Replace imports from `cjs` subpaths with the package root. CommonJS callers on Node 22.12+ can still use `require()` with the package name. Both loading styles share the same `ready` promise. Continue to await it before using the API. Keep your 1.x server setup and registration records. See the [1.x upgrade guide](https://github.com/serenity-kit/opaque#upgrading-from-1x-to-2x).
