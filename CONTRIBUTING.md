@@ -31,6 +31,18 @@ tests, and a local Wrangler Worker that uses both packages.
 CI runs these tests on Node 22, 24 and 26. Keep top-level await out of the
 library entry point so CommonJS callers can load it with `require()`.
 
+## WASM size and performance
+
+After `pnpm build`, run `pnpm check:wasm-size` to check the raw and gzip
+sizes of both emitted WASM modules. CI enforces the byte limits in
+`bin/check-wasm-size.mjs`. For an intentional increase, include the old and
+new measurements and the reason for changing the budget in the PR.
+
+Run `pnpm bench` to measure registration and login on both curves with the
+default key stretching configuration. It warms up twice and reports the median
+of 15 complete flows per curve. Setup and module initialization are excluded.
+Compare builds on the same machine and Node version. Timings are informational.
+
 ## End-to-end tests
 
 To run the end-to-end tests you can run
