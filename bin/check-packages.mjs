@@ -53,10 +53,10 @@ try {
       ],
       { stdio: "inherit" },
     );
-    execFileSync(process.execPath, ["package.mjs", name], {
-      cwd,
-      stdio: "inherit",
-    });
+    for (const node of [process.execPath, process.env.MINIMUM_NODE]) {
+      if (!node) continue;
+      execFileSync(node, ["package.mjs", name], { cwd, stdio: "inherit" });
+    }
   }
   const entry = join(cwd, "worker.mjs");
   copyFileSync("bin/fixtures/worker.mjs", entry);
