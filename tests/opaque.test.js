@@ -10,6 +10,7 @@ const opaque =
 // Ristretto255 pairs with SHA-512, P-256 with SHA-256, so the byte lengths
 // reported in deserialization errors differ between the two builds.
 const hashLen = process.env.OPAQUE_BUILD === "p256" ? 32 : 64;
+const elementLen = process.env.OPAQUE_BUILD === "p256" ? 33 : 32;
 
 /**
  * @typedef {{client?:string;server?:string}} Identifiers
@@ -588,7 +589,7 @@ describe("client.finishRegistration", () => {
         clientRegistrationState,
       });
     }).toThrow(
-      'opaque protocol error at "deserialize registrationResponse"; LibraryError(OprfError(Deserialization))',
+      `opaque protocol error at "deserialize registrationResponse"; SizeError { name: "evaluation element", len: ${elementLen}, actual_len: 0 }`,
     );
   });
 
@@ -623,7 +624,7 @@ describe("client.finishRegistration", () => {
         clientRegistrationState: "",
       });
     }).toThrow(
-      'opaque protocol error at "deserialize clientRegistrationState"; LibraryError(OprfError(Deserialization))',
+      'opaque protocol error at "deserialize clientRegistrationState"; SizeError { name: "OPRF client", len: 32, actual_len: 0 }',
     );
   });
 
@@ -770,7 +771,7 @@ describe("client.finishLogin", () => {
         password: "hunter2",
       }),
     ).toThrow(
-      'opaque protocol error at "deserialize clientLoginState"; LibraryError(OprfError(Deserialization))',
+      'opaque protocol error at "deserialize clientLoginState"; SizeError { name: "OPRF client", len: 32, actual_len: 0 }',
     );
   });
 
@@ -797,7 +798,7 @@ describe("client.finishLogin", () => {
         password: "hunter2",
       });
     }).toThrow(
-      'opaque protocol error at "deserialize loginResponse"; LibraryError(OprfError(Deserialization))',
+      `opaque protocol error at "deserialize loginResponse"; SizeError { name: "evaluation element", len: ${elementLen}, actual_len: 0 }`,
     );
   });
 
@@ -990,7 +991,7 @@ describe("server.startLogin", () => {
         userIdentifier: "",
       }),
     ).toThrow(
-      'opaque protocol error at "deserialize startLoginRequest"; LibraryError(OprfError(Deserialization))',
+      `opaque protocol error at "deserialize startLoginRequest"; SizeError { name: "blinded element", len: ${elementLen}, actual_len: 0 }`,
     );
   });
 

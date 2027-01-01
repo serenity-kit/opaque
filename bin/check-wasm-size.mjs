@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
-// About 5% above the post-#210 release builds, in bytes.
+// Limits in bytes. P-256 grew with the RustCrypto 0.14 upgrade.
 const budgets = {
   ristretto: { raw: 248_000, gzip: 94_500 },
-  p256: { raw: 262_000, gzip: 99_500 },
+  p256: { raw: 280_000, gzip: 107_000 },
 };
 
 for (const [curve, limits] of Object.entries(budgets)) {
