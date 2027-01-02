@@ -1,5 +1,11 @@
 # @serenity-kit/opaque-p256
 
+## 2.1.0-beta.0
+
+### Minor Changes
+
+- [#219](https://github.com/serenity-kit/opaque/pull/219) [`a8b8200`](https://github.com/serenity-kit/opaque/commit/a8b8200715a28048ee4ad7fd09ffcc0def5ce6da) Thanks [@nikgraf](https://github.com/nikgraf)! - Upgrade to opaque-ke 5.0.0-pre.1 and voprf 0.6.0-pre.3. Both WASM builds use crypto-bigint 0.7.12, which includes the fix for [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). Existing 1.x and 2.0.0 server setups and registration records remain usable. Some malformed inputs now produce more specific size errors.
+
 ## 2.0.0
 
 **P-256 security advisory.** The WASM in `@serenity-kit/opaque-p256` still includes `crypto-bigint` 0.5.5, which is covered by [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html). The advisory concerns timing variability. Its impact on the compiled WASM has not been established. Upgrading from 1.1.1 to 2.0.0 does not resolve this advisory.
