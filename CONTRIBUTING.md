@@ -31,6 +31,11 @@ tests, and a local Wrangler Worker that uses both packages.
 CI runs these tests on Node 22, 24 and 26. Keep top-level await out of the
 library entry point so CommonJS callers can load it with `require()`.
 
+`pnpm test` checks the current build against the published 1.1.1 and 2.0.0
+packages pinned by npm aliases in the root devDependencies. It covers both
+curves with default and custom key stretching, including deployments where
+the record, client and server come from three different versions.
+
 ## WASM size and performance
 
 After `pnpm build`, run `pnpm check:wasm-size` to check the raw and gzip
@@ -80,3 +85,17 @@ After the version PR merges and CI passes on `main`, run [Release](https://githu
 Besides publishing to npm this also creates a git tag and a Github release per package, using the changelog entry of the released version as release notes.
 
 Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token stored in the repository. Both packages have `serenity-kit/opaque` with the workflow file `release.yml` configured as trusted publisher on npmjs.com. If you rename that workflow file, update the trusted publisher of both packages too.
+
+### opaque-ke 5 beta
+
+1. After merging the beta PR, run **Bump Package Version** on green `main`.
+   Check that the generated PR versions both packages at `2.1.0-beta.0`
+   and keeps the prerelease tag set to `beta`.
+2. After the version PR merges, run `pnpm exec changeset publish-plan` on
+   that commit. Both entries must show `2.1.0-beta.0` and the `beta` tag.
+   Run **Release** on green `main`, then check `npm view @serenity-kit/opaque dist-tags`
+   and `npm view @serenity-kit/opaque-p256 dist-tags`. The `latest` tags should
+   still point to 2.0.0.
+
+Keep prerelease mode active for subsequent betas. Only run
+`pnpm exec changeset pre exit` in a separate PR when preparing a stable release.

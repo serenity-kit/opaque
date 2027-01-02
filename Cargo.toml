@@ -16,22 +16,22 @@ p256 = ["dep:p256"]
 
 [dependencies]
 wasm-bindgen = "0.2.132"
-opaque-ke = "4.0.0"
-rand_core = { version = "0.6.4", features = ["getrandom"] }
+opaque-ke = "=5.0.0-pre.1"
+rand = { version = "0.10", default-features = false, features = ["sys_rng"] }
 # CustomKsf supplies the salt and only needs the allocating hash API.
 argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
-p256 = { version = "0.13", default-features = false, features = [
+p256 = { version = "0.14", default-features = false, features = [
   "hash2curve",
-  "voprf",
+  "oprf",
 ], optional = true }
 base64 = "0.23.1"
 serde = { version = "1.0.169", features = ["derive"] }
 tsify = { version = "0.5.8", features = ["js"] }
-sha2 = "0.10.9"
+sha2 = "0.11"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-# Enable the browser and Node randomness backend used by rand_core::OsRng.
-getrandom = { version = "0.2.12", features = ["js"] }
+# Enable the browser and Node randomness backend used by SysRng.
+getrandom = { version = "0.4", features = ["wasm_js"] }
 
 [profile.release]
 # Tell `rustc` to optimize for small code size.

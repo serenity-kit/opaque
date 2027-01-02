@@ -12,10 +12,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    # opaque-ke 4 requires digest 0.10 for TripleDh. Revisit when upgrading opaque-ke.
-    ignore:
-      - dependency-name: sha2
-        versions: ["0.11.*"]
     groups:
       cargo:
         patterns:

@@ -15,7 +15,18 @@ permissions:
   contents: read
 
 jobs:
-  audit:
+  npm-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node
+      - run: pnpm audit --audit-level high
+
+  # Keep the Rust advisory report available even if npm reports a finding.
+  rust-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,8 +34,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: ./.github/actions/setup-node
-      - run: pnpm audit --audit-level high
       - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
         with:
           tool: cargo-audit@0.23.0

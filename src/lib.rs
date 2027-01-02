@@ -1,7 +1,7 @@
 use argon2::{Algorithm, Argon2, ParamsBuilder, Version};
 use opaque_ke::ciphersuite::CipherSuite;
 use opaque_ke::errors::{InternalError, ProtocolError};
-use opaque_ke::generic_array::{ArrayLength, GenericArray};
+use opaque_ke::hybrid_array::{Array, ArraySize};
 use opaque_ke::key_exchange::KeyExchange;
 use opaque_ke::keypair::PrivateKey;
 use opaque_ke::ksf::Ksf;
@@ -11,7 +11,7 @@ use opaque_ke::{
     CredentialResponse, Identifiers, RegistrationRequest, RegistrationResponse, ServerLogin,
     ServerLoginParameters, ServerRegistration, ServerSetup,
 };
-use rand_core::OsRng;
+use rand::{rand_core::UnwrapErr, rngs::SysRng};
 
 use base64::{Engine as _, engine::general_purpose as b64};
 use serde::de::DeserializeOwned;
@@ -108,11 +108,8 @@ struct CustomKsf {
 }
 
 impl Ksf for CustomKsf {
-    fn hash<L: ArrayLength<u8>>(
-        &self,
-        input: GenericArray<u8, L>,
-    ) -> Result<GenericArray<u8, L>, InternalError> {
-        let mut output = GenericArray::default();
+    fn hash<L: ArraySize>(&self, input: Array<u8, L>) -> Result<Array<u8, L>, InternalError> {
+        let mut output = Array::default();
         self.argon
             .hash_password_into(&input, &[0; argon2::RECOMMENDED_SALT_LEN], &mut output)
             .map_err(|_| InternalError::KsfError)?;
@@ -181,7 +178,7 @@ where
 
 #[wasm_bindgen(js_name = createServerSetup)]
 pub fn create_server_setup() -> String {
-    let mut rng: OsRng = OsRng;
+    let mut rng = UnwrapErr(SysRng);
     let setup = ServerSetup::<DefaultCipherSuite>::new(&mut rng);
     BASE64.encode(setup.serialize())
 }
@@ -347,7 +344,7 @@ pub fn start_server_login(
     }?;
     let credential_request_bytes = base64_decode("startLoginRequest", params.start_login_request)?;
 
-    let mut rng: OsRng = OsRng;
+    let mut rng = UnwrapErr(SysRng);
 
     let registration_record = match registration_record_bytes.as_ref() {
         Some(bytes) => Some(
@@ -446,7 +443,7 @@ pub fn start_client_login(
     params: Ts<StartClientLoginParams>,
 ) -> Result<Ts<StartClientLoginResult>, JsError> {
     let params = from_ts(params)?;
-    let mut client_rng = OsRng;
+    let mut client_rng = UnwrapErr(SysRng);
     let client_login_start_result =
         ClientLogin::<DefaultCipherSuite>::start(&mut client_rng, params.password.as_bytes())
             .map_err(from_protocol_error("start client login"))?;
@@ -489,7 +486,7 @@ pub fn finish_client_login(
     params: Ts<FinishClientLoginParams>,
 ) -> Result<Option<Ts<FinishClientLoginResult>>, JsError> {
     let params = from_ts(params)?;
-    let mut client_rng = OsRng;
+    let mut client_rng = UnwrapErr(SysRng);
     let custom_ksf = get_custom_ksf(params.key_stretching_function_config)?;
 
     let credential_response_bytes = base64_decode("loginResponse", params.login_response)?;
@@ -544,7 +541,7 @@ pub fn start_client_registration(
     params: Ts<StartClientRegistrationParams>,
 ) -> Result<Ts<StartClientRegistrationResult>, JsError> {
     let params = from_ts(params)?;
-    let mut client_rng = OsRng;
+    let mut client_rng = UnwrapErr(SysRng);
 
     let client_registration_start_result = ClientRegistration::<DefaultCipherSuite>::start(
         &mut client_rng,
@@ -593,7 +590,7 @@ pub fn finish_client_registration(
 
     let registration_response_bytes =
         base64_decode("registrationResponse", params.registration_response)?;
-    let mut rng: OsRng = OsRng;
+    let mut rng = UnwrapErr(SysRng);
     let client_registration =
         base64_decode("clientRegistrationState", params.client_registration_state)?;
     let state = ClientRegistration::<DefaultCipherSuite>::deserialize(&client_registration)
