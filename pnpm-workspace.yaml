@@ -11,3 +11,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: false
+# Allow the two signed compatibility fixtures during their first 24 hours.
+minimumReleaseAgeExclude:
+  - "@serenity-kit/opaque-p256@2.0.0"
+  - "@serenity-kit/opaque@2.0.0"
