@@ -33,25 +33,6 @@ jobs:
           retention-days: 1
           if-no-files-found: error
       - run: pnpm typecheck
-      # Use the exact stable release candidate until the 2.0.0 npm tarballs
-      # can be pinned like the 1.1.1 test aliases. Never ship this checkout.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: serenity-kit/opaque
-          ref: 48c5dd67689d39483599bbf4d34cb9a2bc9fed18
-          path: build/stable-v2
-          persist-credentials: false
-      - name: Build the 2.0.0 reference packages
-        working-directory: build/stable-v2
-        run: |
-          pnpm install --frozen-lockfile
-          node bin/build.mjs
-      - name: Check 1.1.1, 2.0.0 and current interoperability
-        env:
-          OPAQUE_V2_ROOT: build/stable-v2
-        run: |
-          pnpm exec vitest run tests/compatibility.test.js
-          OPAQUE_BUILD=p256 pnpm exec vitest run tests/compatibility.test.js
 
   test:
     needs: build

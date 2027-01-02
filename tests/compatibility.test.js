@@ -1,37 +1,31 @@
 import { createRequire } from "node:module";
-import { resolve } from "node:path";
 import * as p256V1 from "opaque-p256-v1";
+import * as p256V2 from "opaque-p256-v2";
 import * as ristrettoV1 from "opaque-v1";
+import * as ristrettoV2 from "opaque-v2";
 import { beforeAll, expect, test } from "vitest";
 import * as p256 from "../build/p256/esm/index.js";
 import * as ristretto from "../build/ristretto/esm/index.js";
 
-// The aliases resolve to published 1.1.1 tarballs, independent of the workspace.
-const [v1, current] =
+// These npm aliases must stay independent of the workspace build.
+const [alias, v1, v2, current] =
   process.env.OPAQUE_BUILD === "p256"
-    ? [p256V1, p256]
-    : [ristrettoV1, ristretto];
+    ? ["opaque-p256", p256V1, p256V2, p256]
+    : ["opaque", ristrettoV1, ristrettoV2, ristretto];
 
-const require = createRequire(import.meta.url);
-const curve = process.env.OPAQUE_BUILD === "p256" ? "p256" : "ristretto";
-const baseline = curve === "p256" ? "opaque-p256-v1" : "opaque-v1";
-/** @type {Map<string, typeof v1 | typeof current>} */
-const versions = new Map();
-versions.set("1.1.1", v1);
-versions.set("current", current);
-
-// CI builds the pinned 2.0.0 source independently, even before npm publication.
-if (process.env.OPAQUE_V2_ROOT) {
-  const dir = resolve(process.env.OPAQUE_V2_ROOT, "build", curve);
-  if (require(resolve(dir, "package.json")).version !== "2.0.0") {
-    throw new Error("Expected an independent 2.0.0 build");
-  }
-  versions.set("2.0.0", require(resolve(dir, "esm/index.js")));
-}
+const versions = /** @type {const} */ ([
+  ["1.1.1", v1],
+  ["2.0.0", v2],
+  ["current", current],
+]);
 
 beforeAll(async () => {
-  expect(require(baseline + "/package.json").version).toBe("1.1.1");
-  await Promise.all(Array.from(versions.values(), (version) => version.ready));
+  const require = createRequire(import.meta.url);
+  expect(require(`${alias}-v1/package.json`).version).toBe("1.1.1");
+  expect(require(`${alias}-v2/package.json`).version).toBe("2.0.0");
+  // Both manifests may still say 2.0.0 until the beta version PR lands.
+  expect(v2.ready).not.toBe(current.ready);
+  await Promise.all(versions.map(([, version]) => version.ready));
 });
 
 const password = "compatibility test";
